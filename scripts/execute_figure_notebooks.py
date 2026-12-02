@@ -33,8 +33,8 @@ def write_atomic(notebook, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--figure", type=int, choices=range(1, 6), action="append",
-        help="Repeat to select main figures. The default executes all seven notebooks.",
+        "--figure", type=int, choices=range(1, 7), action="append",
+        help="Repeat to select main figures. The default executes all eight notebooks.",
     )
     args = parser.parse_args()
     os.environ["SPIKE_CODE_ROOT"] = str(ROOT)

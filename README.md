@@ -6,28 +6,30 @@
 <p align="center">
   <a href="#installation--setup">Installation</a> ·
   <a href="#the-paper">Paper</a> ·
-  <a href="#reproduce-the-paper-figures">Figure notebooks</a>
+  <a href="#reproduce-the-paper-figures">Figure notebooks</a> ·
+  <a href="plotting/README.md">Plotting suite</a> ·
+  <a href="benchmarks/README.md">Benchmarks</a>
 </p>
 
 ## The paper
 
 **Spike enables spatially informed and biologically interpretable analysis of cellular reprogramming**  
-Yingying Yu, Zhiwen Wang, Wan Nie, Shiying Li and Shuaicheng Li  
+Yingying Yu, Shiying Li, Zhiwen Wang, Wan Nie and Shuaicheng Li  
 Department of Computer Science, City University of Hong Kong
 
-Spike connects prediction of source-to-target expression changes with interpretation of spatial communication and downstream regulatory programs. It models unpaired spatial transcriptomes using a conditional residual predictor: source expression is combined with a training-population mean shift and a learned residual. A graph branch incorporates spatial neighborhoods and ligand–receptor information. The model does not require cell-to-cell pairing or pseudotime.
+Spike connects counterfactual prediction of source-to-target expression changes with prior-guided interpretation of spatial cell–cell communication and downstream regulatory cascades across spot-level 10x Visium, single-cell MERFISH and subcellular 10x Xenium spatial transcriptomics. It models unpaired spatial transcriptomes using a conditional residual graph-attention predictor: source expression is combined with a training-population mean shift and a learned residual informed by active directed ligand–receptor edges across spatial neighbors. The model does not require cell-to-cell pairing or pseudotime.
 
-The manuscript evaluates expression prediction across seven spatial transcriptomics datasets and examines ligand–receptor associations, receptor–transcription factor support and candidate receptor–TF–target cascades. These analyses prioritize biological hypotheses; inferred links are not direct measurements of causal signaling.
+Across seven paired 10x Visium datasets, ground-truth microenvironment-gated counterfactual benchmarks, cross-individual Visium/MERFISH/Xenium cohorts, and a 16-mouse anti-PD-1 MC38 tumor cohort, Spike resolves localized transcriptional remodeling and prioritizes candidate receptor–transcription factor–target cascades for experimental testing.
 
 <p align="center">
-  <img src="outputs/drawio_synced_20261114/drawio_figures/Main/Figure1.png" width="95%" alt="Spike overview: unpaired inputs, conditional residual prediction, population supervision and regulatory interpretation">
+  <img src="assets/manuscript/Figure1.png" width="95%" alt="Spike overview: unpaired inputs, conditional residual prediction, population supervision and regulatory interpretation">
 </p>
 
-The [notebooks](notebooks/README.md) display the November 2026 manuscript figures and individual panels of Figures 1–5.
+The [notebooks](notebooks/README.md) verify the SHA-256 checksums of the bundled full-resolution images and display Figures 1–6, their individual panels, and Supplementary Figures S1–S18. Multi-panel publication plotting scripts are organized in [`plotting/`](plotting/README.md), and the microenvironment-gated, cross-individual single-cell, and State capacity benchmark scripts and summary tables are in [`benchmarks/`](benchmarks/README.md).
 
 ## Installation & Setup
 
-### Figure reproduction (CPU only)
+### Figure notebooks (CPU only)
 
 Clone this repository and create a Python 3.12 environment:
 
@@ -42,7 +44,7 @@ python -m ipykernel install --user --name spike-figures --display-name "Spike fi
 
 On Windows, activate the environment with `.venv\Scripts\activate` instead. Alternatively, use `conda create -n spike-figures python=3.12` and `conda activate spike-figures` before the pip command.
 
-The current figure notebooks read the [bundled manuscript images](assets/manuscript/) on CPU. The October numerical snapshot uses the tables in [`reproduction/tables/`](reproduction/tables/).
+The current figure notebooks read the [bundled manuscript images](assets/manuscript/) on CPU and verify every SHA-256 digest against [`assets/manuscript/sha256.json`](assets/manuscript/sha256.json).
 
 ### Model source and comparator tools
 
@@ -55,7 +57,7 @@ python -m pip install -r requirements.txt
 python -c "from perturb.models.conditional_residual import ConditionalResidual; print(ConditionalResidual.__name__)"
 ```
 
-Run these commands from the repository root. The model is a source module, not a packaged training pipeline. Using it for prediction additionally requires compatible fitted parameters, gene order, preprocessing and graph inputs. The objective is population gene-mean MSE + neighborhood-contrast MSE + residual regularization. The historical [`environment.full.yml`](environment.full.yml) records the Linux comparison environment; [`scripts/train.py`](scripts/train.py) and [`scripts/evaluate.py`](scripts/evaluate.py) serve comparator methods.
+Run these commands from the repository root. The objective is population gene-mean MSE + neighborhood-contrast MSE + residual regularization (`0.01 * mean(delta ** 2)`). [`environment.full.yml`](environment.full.yml) records the Linux comparison environment; [`scripts/train.py`](scripts/train.py) and [`scripts/evaluate.py`](scripts/evaluate.py) serve comparator methods, and [`benchmarks/`](benchmarks/README.md) provides the microenvironment-gated, cross-individual single-cell, and State decoder-capacity benchmark pipelines.
 
 ## Data and reproducibility
 
@@ -70,13 +72,15 @@ Run these commands from the repository root. The model is a source module, not a
 | RHY 3 | `brain_sleep3` |
 | RHY 4 | `brain_sleep4` |
 
-WT, SHH and PSAPP retain their existing names. Documentation, plot labels and notebook table previews use the manuscript display names. Original CSV identifiers, data paths and frozen provenance records are unchanged for reproducibility. The display mapping is defined in [`reproduction/common.py`](reproduction/common.py).
+WT, SHH and PSAPP retain their existing names. Original CSV identifiers, data paths and frozen provenance records are unchanged for reproducibility. The display mapping is defined in [`reproduction/common.py`](reproduction/common.py) and [`plotting/style_common.py`](plotting/style_common.py).
 
-### October numerical reproduction snapshot
+### Repository layout
 
-The numerical figure snapshot follows the manuscript available on **13 October 2026**; dataset display names were aligned with the manuscript on **14 October 2026**, without changing the numerical inputs. Its benchmark and gene-count panels use the released seven-dataset graph predictions and matched split-42 State results (training seeds 41/42/43). This is recorded separately from the original validation-selected graph/expression-only model configuration. Reproduction does not train models or change that frozen configuration. Figure 5A–D retain the historical architecture ablation; Figure 5E uses the manuscript conditional-residual results.
-
-[`reproduction/manifest.json`](reproduction/manifest.json) records numerical input hashes and manuscript identity. [`reproduction/README.md`](reproduction/README.md) documents panel sources, plotting semantics and verification. Training seeds quantify optimization variability, not biological replication. Figure reproduction starts from released results; it does not repeat model training.
+- [`perturb/models/conditional_residual.py`](perturb/models/conditional_residual.py) — Portable PyTorch implementation of Spike (`ConditionalResidual`), hash-verified by [`provenance/current_spike_model.json`](provenance/current_spike_model.json).
+- [`notebooks/`](notebooks/README.md) & [`assets/manuscript/`](assets/manuscript/) — Checksum-verified Jupyter notebooks and 350-DPI PNG assets for **Figures 1–6**, all **42 individual main-figure panels**, and **Supplementary Figures S1–S18**.
+- [`plotting/`](plotting/README.md) — Publication multi-panel plotting suite (`.pdf`, `.svg`, `.png`, `.drawio`) for Figures 1–6 and Supplementary Figures S1–S18.
+- [`benchmarks/`](benchmarks/README.md) — Ground-truth microenvironment-gated benchmarks, cross-individual Visium/MERFISH/Xenium generalization, single-cell CPU scaling, and uncompressed State decoder benchmarks with precomputed summary CSVs.
+- [`reproduction/`](reproduction/README.md) — Preserved historical numerical snapshot (`2026-10-13`) and input table checksums.
 
 ## Reproduce the paper figures
 
@@ -86,4 +90,10 @@ Open the [notebook collection](notebooks/README.md), select the **Spike figures*
 jupyter lab notebooks/
 ```
 
-The collection covers Figures 1–5 and Supplementary Figures S1–S23. Running the cells verifies each bundled image against its SHA-256 digest and displays it inline.
+Or execute all eight notebooks non-interactively from fresh kernels:
+
+```bash
+python scripts/execute_figure_notebooks.py
+```
+
+The collection covers Figures 1–6 (complete figures and individual panels) and Supplementary Figures S1–S18. Running the cells verifies each bundled image against its SHA-256 digest and displays it inline.
