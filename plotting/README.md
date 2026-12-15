@@ -1,6 +1,6 @@
-# Publication figure plotting suite (Figures 1–6 and Supplementary Figures S1–S18)
+# Publication figure plotting suite (Figures 1–6 and Supplementary Figures S1–S21)
 
-This directory contains the Matplotlib / SVG / Draw.io plotting scripts used to produce the finalized multi-panel manuscript figures (`Figures 1–6`) and supplementary figures (`Supplementary Figures S1–S18`).
+This directory contains the Matplotlib / SVG / Draw.io plotting scripts used to produce the finalized multi-panel manuscript figures (`Figures 1–6`) and supplementary figures (`Supplementary Figures S1–S21`).
 
 ## Visual design conventions
 
@@ -19,7 +19,7 @@ This directory contains the Matplotlib / SVG / Draw.io plotting scripts used to 
 | `plot_figure4_regulatory.py` | **Figure 4** (`a`–`i`): PSAPP transcriptional modules, GO enrichment, ligand–target heatmaps, cascades, and 4-fold MC38 anti-PD-1 validation |
 | `plot_figure5_and_s18_base.py`, `tighten_figure5_figure6.py`, `finalize_figure2_figure3_figure5.py` | **Figure 5** (`a`–`h`): niche-gated counterfactual benchmark, cross-individual Visium/MERFISH/Xenium generalization, and single-cell scaling laws |
 | `plot_figure6_ablation_base.py`, `tighten_figure5_figure6.py` | **Figure 6** (`a`–`i`): conditional residual architecture, message passing, and HVG/SVG stratification ablations |
-| `supplementary/build_supp_s1_s5.py` .. `build_supp_s15_s18.py`, `rebuild_diverse_geometries.py`, `upgrade_si_dpi.py` | **Supplementary Figures S1–S18**: full 18-figure supplementary suite at 350-DPI / vector resolution |
+| `supplementary/build_supp_s1_s5.py` .. `build_supp_s15_s18.py`, `rebuild_diverse_geometries.py`, `upgrade_si_dpi.py` | **Supplementary Figures S1–S21**: full 21-figure supplementary suite at 350-DPI / vector resolution |
 
 ## Environment variables
 

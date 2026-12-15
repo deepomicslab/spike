@@ -1,4 +1,18 @@
-"""Comparator and historical ablation loaders; current Spike is in conditional_residual."""
+"""Published Spike two-stage LR-bottleneck model (`spike_lrb`), legacy v1 model (`conditional_residual`), and comparator loaders."""
+
+from .spike_lrb import (
+    Stage1OwnResidual,
+    Stage2DecomposedResidual,
+    Stage2LRChannelResidual,
+    build_symmetrized_knn,
+    build_threshold_positive_lr_flux,
+    canonicalize_np,
+    canonicalize_torch,
+    compute_intracellular_tf_support,
+    fit_stage1,
+    fit_stage2,
+)
+
 
 def load_cellot_model(*args, **kwargs):
     from .cellot import load_cellot_model as _load_cellot_model

@@ -1,81 +1,29 @@
-# Current published Spike model source
+# Published Spike model architecture (`perturb.models.spike_lrb`)
 
-The current publication model is `conditional_residual_v1_validation_selected`.
-Its portable source is [`perturb/models/conditional_residual.py`](../perturb/models/conditional_residual.py).
-This is the only default Spike model implementation distributed in this library.
+The published two-stage Spike model described in **Methods §4.1–4.2** is implemented in [`perturb/models/spike_lrb.py`](../perturb/models/spike_lrb.py) and requires only PyTorch and NumPy:
 
 ```python
-from perturb.models.conditional_residual import ConditionalResidual, canonicalize_torch
+from perturb.models.spike_lrb import (
+    Stage1OwnResidual,
+    Stage2LRChannelResidual,
+    build_symmetrized_knn,
+    build_threshold_positive_lr_flux,
+    compute_intracellular_tf_support,
+    fit_stage1,
+    fit_stage2,
+)
 ```
 
-This module requires PyTorch and `torch_geometric.nn.GATv2Conv`, including when
-`use_graph=False`: both branches construct the same parameter structure.
-Reading this source requires no model environment.
-The module has no dependency on the figure-plotting code. The manuscript notebooks use the bundled figure images. The numerical code and input tables in `reproduction/` document the October snapshot.
+## Two-stage orthogonal decomposition
 
-## Interface
+1. **Threshold-positive LR-channel flux bottleneck (`build_threshold_positive_lr_flux`)**:
+   - Symmetrized $k=20$ nearest-neighbor graph ($a_{ij}\in\{0,1,2\}$).
+   - Within-cell $q$th expression percentile cutoff $\tau_i = Q_q(x_i)$ ($q=0.98$ on Visium arrays; $q=0.92$ on targeted single-cell panels with $M<800$), with fallback $\tau_i=\max_g x_{i,g}$ whenever $Q_q(x_i)=\min_g x_{i,g}$ combined with strict positivity $x_{j,l_c}x_{i,r_c}>0$.
+   - Aggregates incoming threshold-positive edges per receiver $i$ and curated CellNEST channel $c$ into $F_{i,c}=\sum_{(j\to i,c)\in E}(a_{ji}/40)\log(1+x_{j,l_c}x_{i,r_c})$.
+2. **Stage 1 (`Stage1OwnResidual`, `fit_stage1`)**:
+   - Anchors predictions to baseline expression $x_i$ and the training-population shift $\Delta\mu = \bar{y}_{\mathrm{train}}-\bar{x}_{\mathrm{train}}$ with a 32-unit `Linear -> LayerNorm -> GELU` own-cell encoder and zero-initialized residual head $\delta_i^{(1)}$.
+3. **Stage 2 (`Stage2LRChannelResidual`, `fit_stage2`)**:
+   - Freezes Stage 1, scales each LR channel by its training RMS $\sigma_c=\sqrt{\mathrm{mean}_i(F_{i,c}^2)+10^{-6}}$ with unseen-channel mask $m_c$, gates $\tanh(W_\phi \tilde{F}_i)$ by receiver context $1+\tanh(W_{\mathrm{ctx}}h_i^{\mathrm{own}}+b_{\mathrm{ctx}})$, pairs it with own-cell contrast calibration $W_{\mathrm{own}}h_i^{\mathrm{own}}$, and enforces section-wise zero-centering $\delta_i^{(2)}=d_i-\bar{d}$.
+   - Setting `include_lr_branch=False` constructs the exact protocol-matched `No-graph` ablation (zero graph/flux parameters, $\delta^{(2)}_{\mathrm{LR}}\equiv 0$).
 
-```python
-model = ConditionalResidual(n_genes, shift, training_edges, n_lr, use_graph, width=32)
-prediction, delta = model(x, edge_index, edge_attr)
-```
-
-| Argument / output | Meaning |
-| --- | --- |
-| `n_genes` | Number of expression features, in the frozen gene order. |
-| `shift` | Tensor of shape `[n_genes]`: target minus source gene means calculated on training populations. Stored as a model buffer. |
-| `training_edges` | Nonempty finite tensor of shape `[training_edges, 3]`; two continuous attributes followed by an integer LR category. Supplies normalization statistics and the seen-category mask. |
-| `n_lr` | Size of the fixed LR vocabulary; valid input category IDs are `0` through `n_lr - 1`. |
-| `use_graph` | The already selected graph (`True`) or expression-only (`False`) branch. |
-| `x` | Float expression tensor of shape `[spots, n_genes]` on the frozen CPM10000/log1p scale, without a pseudotime or placeholder column. |
-| `edge_index` | Integer graph indices of shape `[2, edges]`. |
-| `edge_attr` | Edge attributes of shape `[edges, 3]`, aligned with `edge_index` and the fixed LR vocabulary. |
-| `prediction` | Shape `[spots, n_genes]`, after nonnegative clipping and CPM10000/log1p normalization of `x + shift + delta`. |
-| `delta` | The learned residual before output normalization; same shape as `x`. |
-
-Inputs, parameters and buffers must use compatible devices and dtypes. Categories
-inside the vocabulary but unseen during training map to the padding embedding;
-nonfinite attributes, noninteger categories and out-of-range categories are rejected.
-The graph contribution is scaled by `0.5`, and the residual head is zero-initialized.
-
-## Frozen publication choices
-
-At 5,000 genes, graph is selected for WT, PSAPP, RHY 1, RHY 2 and
-RHY 4; expression-only is selected for RHY 3 and SHH. Seeds 41/42/43
-measure optimization variability. Gene-count experiments have their own frozen
-selection records; the 5,000-gene choices must not be applied to them automatically.
-
-RHY 1–4 are manuscript display names for the rhynchophylline mouse brain datasets.
-The [data/code identifiers](../README.md#dataset-names) and frozen selection records are unchanged.
-
-The original training objective is population gene-mean MSE + neighborhood contrast
-MSE + `0.01 * mean(delta ** 2)`. The loss and training loop are outside this model
-module. This source addition does not reconstruct a training pipeline, ship weights,
-change the figure publication pointer, or change a frozen model choice. Figure 5A–D
-retain their historical architecture-ablation/LR-pair results.
-
-The figure notebooks redraw manuscript Figures 2–5 from the checked numerical tables in
-`reproduction/`; manuscript images are reference illustrations only. The manuscript
-snapshot uses the separately released graph predictions across seven datasets; this
-does not change the original frozen selections listed above. Source availability alone does not reproduce fitted predictions;
-checkpoint, preprocessing, split, gene-order and LR-vocabulary contracts are also
-needed for that purpose. `scripts/train.py` and `scripts/evaluate.py` serve comparator methods only.
-The independent historical architecture variants in `perturb/models/ablation.py`
-are retained for the Figure 5A–D analysis.
-
-## Source provenance
-
-[`provenance/current_spike_model.json`](../provenance/current_spike_model.json) records
-the source package paths, package-manifest hashes, original and portable source
-SHA-256 hashes, and the frozen selection sources. All three supplied source copies
-have the same SHA-256, verified against their individual package manifests.
-
-The only portability edit removes this unused import:
-
-```python
-from figures.paths import ROOT as _PROJECT_ROOT, source_path
-```
-
-The remaining source, parameter names, registered buffers and forward computation
-are unchanged. The notebook's source-audit cell verifies the portable hash and
-reconstructs the original file in memory to verify its hash as well.
+The legacy single-stage graph-attention module (`perturb/models/conditional_residual.py`) and October historical tables (`reproduction/`) are retained unchanged for archival provenance.

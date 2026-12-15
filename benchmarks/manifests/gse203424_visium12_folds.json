@@ -1,0 +1,92 @@
+{
+  "accession": "GSE203424",
+  "samples": "GSM6171782-GSM6171793 (12 coronal brain 10x Visium sections across WT and PSAPP genotypes)",
+  "perturbation": "Corn oil (CO1-3) -> Tamoxifen-induced microglial Inpp5d knockdown (TAM1-3)",
+  "shared_genes": 5000,
+  "pairs": {
+    "WT": {
+      "P1": [
+        "GSM6171782",
+        "GSM6171783"
+      ],
+      "P2": [
+        "GSM6171786",
+        "GSM6171787"
+      ],
+      "P3": [
+        "GSM6171790",
+        "GSM6171791"
+      ]
+    },
+    "PSAPP": {
+      "P1": [
+        "GSM6171784",
+        "GSM6171785"
+      ],
+      "P2": [
+        "GSM6171788",
+        "GSM6171789"
+      ],
+      "P3": [
+        "GSM6171792",
+        "GSM6171793"
+      ]
+    }
+  },
+  "folds": [
+    {
+      "genotype": "WT",
+      "fold": "F1_test_P3",
+      "train_val_pairs": [
+        "P1",
+        "P2"
+      ],
+      "test_pair": "P3"
+    },
+    {
+      "genotype": "WT",
+      "fold": "F2_test_P2",
+      "train_val_pairs": [
+        "P1",
+        "P3"
+      ],
+      "test_pair": "P2"
+    },
+    {
+      "genotype": "WT",
+      "fold": "F3_test_P1",
+      "train_val_pairs": [
+        "P2",
+        "P3"
+      ],
+      "test_pair": "P1"
+    },
+    {
+      "genotype": "PSAPP",
+      "fold": "F1_test_P3",
+      "train_val_pairs": [
+        "P1",
+        "P2"
+      ],
+      "test_pair": "P3"
+    },
+    {
+      "genotype": "PSAPP",
+      "fold": "F2_test_P2",
+      "train_val_pairs": [
+        "P1",
+        "P3"
+      ],
+      "test_pair": "P2"
+    },
+    {
+      "genotype": "PSAPP",
+      "fold": "F3_test_P1",
+      "train_val_pairs": [
+        "P2",
+        "P3"
+      ],
+      "test_pair": "P1"
+    }
+  ]
+}

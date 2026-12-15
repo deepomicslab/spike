@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage GSE203424 all 12 Visium sections from /Volumes/WD into compact, zero-leakage 3-fold cross-animal inputs."""
+"""Stage GSE203424 all 12 Visium sections from SPIKE_RAW_DATA_ROOT into compact, zero-leakage 3-fold cross-animal inputs."""
 from __future__ import annotations
 
 import gzip
@@ -21,7 +21,7 @@ from sklearn.neighbors import NearestNeighbors
 DRUG_ROOT = Path(os.environ.get("SPIKE_DATA_ROOT", "./data")).expanduser().resolve()
 EXP_DIR = DRUG_ROOT / "experiments/key_exp2a_gse203424_cross_animal_20261130"
 IN_DIR = EXP_DIR / "inputs"
-WD_GSE_RAW = Path("/Volumes/WD/DrugPerturb_KeyExp_20261130/GSE203424/raw")
+WD_GSE_RAW = Path(os.environ.get("SPIKE_RAW_DATA_ROOT", "./raw_data")) / "GSE203424/raw"
 
 
 def sha256_file(path: Path) -> str:

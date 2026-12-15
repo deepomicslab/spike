@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stage Single-Cell Spatial Datasets (Allen Cell 2023 Mouse Brain MERFISH LPS + GSE291246 Human BCC 10x Xenium PD-1)
-from /Volumes/WD into compact per-fold inputs inside DrugPerturb workspace.
+from SPIKE_RAW_DATA_ROOT into compact per-fold inputs.
 
-All temporary extraction happens strictly on /Volumes/WD so local SSD space stays untouched.
+All temporary extraction stays inside SPIKE_RAW_DATA_ROOT.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ DRUG_ROOT = Path(os.environ.get("SPIKE_DATA_ROOT", "./data")).expanduser().resol
 EXP_DIR = DRUG_ROOT / "experiments/key_exp2b_singlecell_spatial_20261130"
 IN_DIR = EXP_DIR / "inputs"
 
-WD_ROOT = Path("/Volumes/WD/DrugPerturb_KeyExp_20261130")
+WD_ROOT = Path(os.environ.get("SPIKE_RAW_DATA_ROOT", "./raw_data"))
 MERFISH_CTRL_H5AD = WD_ROOT / "MERFISH_MouseBrain_LPS/BrainAgingSpatialAtlas_MERFISH_Control.h5ad"
 MERFISH_H5AD = WD_ROOT / "MERFISH_MouseBrain_LPS/BrainAgingSpatialAtlas_MERFISH_LPS.h5ad"
 XENIUM_RAW_DIR = WD_ROOT / "GSE291246_Human_BCC_Xenium/raw"
@@ -200,7 +200,7 @@ def split_train_val_spatial(coords: np.ndarray) -> tuple[np.ndarray, np.ndarray]
 
 
 def stage_merfish_lps(raw_hashes: dict) -> list[dict]:
-    print("Reading MERFISH Control & LPS .h5ad files from /Volumes/WD ...", flush=True)
+    print("Reading MERFISH Control & LPS .h5ad files from SPIKE_RAW_DATA_ROOT ...", flush=True)
     raw_hashes["BrainAgingSpatialAtlas_MERFISH_Control.h5ad"] = sha256_file(MERFISH_CTRL_H5AD)
     raw_hashes["BrainAgingSpatialAtlas_MERFISH_LPS.h5ad"] = sha256_file(MERFISH_H5AD)
 

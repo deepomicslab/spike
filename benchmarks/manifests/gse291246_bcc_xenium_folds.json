@@ -1,0 +1,151 @@
+{
+  "accession": "GSE291246",
+  "platform": "10x Genomics Xenium In Situ (cell-segmented intracellular transcripts, qv >= 20)",
+  "tissue": "Primary human basal cell carcinoma (BCC) tumor biopsies (no lymph-node specimens)",
+  "perturbation": "Pre-treatment -> Post-anti-PD-1 immunotherapy",
+  "shared_genes": 472,
+  "threshold_positive_lr_pairs": 49,
+  "within_cell_quantile_cutoff": 0.92,
+  "specimens": [
+    {
+      "gsm": "GSM8831639",
+      "patient": "su002",
+      "condition": "pre-treatment",
+      "role": "source",
+      "tissue": "Primary BCC tumor",
+      "file": "GSM8831639_output-XETG00177_0010405_Region_3_20240720_204202_transcripts.parquet.gz",
+      "sha256": "858a104afbe05190aba3fc18d9094a5298917bfce40626b06d4cdbcfc1f6860b",
+      "segmented_cells": 1414
+    },
+    {
+      "gsm": "GSM8831646",
+      "patient": "su002",
+      "condition": "post-anti-PD-1",
+      "role": "target",
+      "tissue": "Primary BCC tumor",
+      "file": "GSM8831646_output-XETG00177_0010408_Region_2_20240720_204202_transcripts.parquet.gz",
+      "sha256": "8811b8277cc97b8307c6bf59d39a564e63ec6de0a7ed2449121db7ba85939de4",
+      "segmented_cells": 4500
+    },
+    {
+      "gsm": "GSM8831647",
+      "patient": "su007",
+      "condition": "pre-treatment",
+      "role": "source",
+      "tissue": "Primary BCC tumor",
+      "file": "GSM8831647_output-XETG00177_0010408_Region_3_20240720_204202_transcripts.parquet.gz",
+      "sha256": "8b4e6a9a4284e5a7b4db9aa8bb554ace27434f5713cdc8ae5f084fcf5ba81472",
+      "segmented_cells": 4500
+    },
+    {
+      "gsm": "GSM8831638",
+      "patient": "su007",
+      "condition": "post-anti-PD-1",
+      "role": "target",
+      "tissue": "Primary BCC tumor",
+      "file": "GSM8831638_output-XETG00177_0010405_Region_2_20240720_204202_transcripts.parquet.gz",
+      "sha256": "bac4b1d7258e13eeae50b5be9e9dda29a68ab95bf588cd9f728d3a0cf1e16cba",
+      "segmented_cells": 4500
+    },
+    {
+      "gsm": "GSM8831640",
+      "patient": "su006",
+      "condition": "pre-treatment",
+      "role": "source",
+      "tissue": "Primary BCC tumor",
+      "file": "GSM8831640_output-XETG00177_0010405_Region_4_20240720_204202_transcripts.parquet.gz",
+      "sha256": "dbb04b4be39b6383daefaa31a8db9d1d7f7aa0c3170048ac5d752f65ac6d821d",
+      "segmented_cells": 4500
+    },
+    {
+      "gsm": "GSM8831648",
+      "patient": "su008",
+      "condition": "post-anti-PD-1",
+      "role": "target",
+      "tissue": "Primary BCC tumor",
+      "file": "GSM8831648_output-XETG00177_0010408_Region_4_20240720_204202_transcripts.parquet.gz",
+      "sha256": "c9d12a8e132e5d9b19ca006c0e54cd12f7d15f6d3b7aebdf4a67382b4bfc2ea6",
+      "segmented_cells": 4500
+    }
+  ],
+  "folds": [
+    {
+      "fold": "F1_test_su007",
+      "contrast_type": "within-patient (su007)",
+      "train_source": {
+        "GSM8831639": 1202,
+        "GSM8831640": 3825
+      },
+      "train_target": {
+        "GSM8831646": 3825,
+        "GSM8831648": 3825
+      },
+      "validation_source": {
+        "GSM8831639": 212,
+        "GSM8831640": 675
+      },
+      "validation_target": {
+        "GSM8831646": 675,
+        "GSM8831648": 675
+      },
+      "test_source": {
+        "GSM8831647": 4500
+      },
+      "test_target": {
+        "GSM8831638": 4500
+      }
+    },
+    {
+      "fold": "F2_test_su002",
+      "contrast_type": "within-patient (su002)",
+      "train_source": {
+        "GSM8831647": 3825,
+        "GSM8831640": 3825
+      },
+      "train_target": {
+        "GSM8831638": 3825,
+        "GSM8831648": 3825
+      },
+      "validation_source": {
+        "GSM8831647": 675,
+        "GSM8831640": 675
+      },
+      "validation_target": {
+        "GSM8831638": 675,
+        "GSM8831648": 675
+      },
+      "test_source": {
+        "GSM8831639": 1414
+      },
+      "test_target": {
+        "GSM8831646": 4500
+      }
+    },
+    {
+      "fold": "F3_test_su006_008",
+      "contrast_type": "cross-patient (su006 pre -> su008 post)",
+      "train_source": {
+        "GSM8831639": 1202,
+        "GSM8831647": 3825
+      },
+      "train_target": {
+        "GSM8831646": 3825,
+        "GSM8831638": 3825
+      },
+      "validation_source": {
+        "GSM8831639": 212,
+        "GSM8831647": 675
+      },
+      "validation_target": {
+        "GSM8831646": 675,
+        "GSM8831638": 675
+      },
+      "test_source": {
+        "GSM8831640": 4500
+      },
+      "test_target": {
+        "GSM8831648": 4500
+      }
+    }
+  ]
+}

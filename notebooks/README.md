@@ -1,16 +1,14 @@
 # Spike manuscript figures
 
-The notebooks display the finalized manuscript figures (`Figures 1–6` and `Supplementary Figures S1–S18`). Open a notebook in Jupyter to view its saved previews, or run its cells to verify and display the bundled images. Each image cell checks the SHA-256 digest of the full-resolution PNG before displaying a preview. [Full-resolution assets and checksums](../assets/manuscript/) are bundled with the notebooks. Run Jupyter from this repository so the notebooks can locate their figure assets.
+The notebooks verify SHA-256 checksums and display the finalized manuscript figures (`Figures 1–6` and `Supplementary Figures S1–S21`) from [`../assets/manuscript/`](../assets/manuscript/). For an end-to-end numerical calculation test from fold manifests and unpaired spatial expression matrices to predicted panel metrics, run `python scripts/verify_numerical_pipeline.py` from the repository root.
 
 | Notebook | Contents |
 | --- | --- |
 | [Manuscript overview](current_manuscript.ipynb) | Figures 1–6 overview |
 | [Figure 1](figure1.ipynb) | Complete figure and individual panels (a–e) |
-| [Figure 2](figure2.ipynb) | Complete figure and individual panels (a–e) |
+| [Figure 2](figure2.ipynb) | Complete figure and individual panels (a–e, including observed treated RHY 3 section in c) |
 | [Figure 3](figure3.ipynb) | Complete figure and individual panels (a–f) |
 | [Figure 4](figure4.ipynb) | Complete figure and individual panels (a–i) |
-| [Figure 5](figure5.ipynb) | Complete figure and individual panels (a–h) |
-| [Figure 6](figure6.ipynb) | Complete figure and individual panels (a–i) |
-| [Supplementary figures](supplementary_figures.ipynb) | Supplementary Figures S1–S18 |
-
-Multi-panel figure generation scripts are provided in [`../plotting/`](../plotting/README.md), and evaluation pipelines and summary tables for the microenvironment-gated, cross-individual single-cell, and State decoder-capacity benchmarks are in [`../benchmarks/`](../benchmarks/README.md).
+| [Figure 5](figure5.ipynb) | Complete figure and individual panels (a–h, including signal-to-noise crossover in h) |
+| [Figure 6](figure6.ipynb) | Complete figure and individual panels (a–j, including SHH 5-zone interface in j) |
+| [Supplementary figures](supplementary_figures.ipynb) | Supplementary Figures S1–S21 |

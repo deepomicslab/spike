@@ -1,0 +1,75 @@
+{
+  "protocol": "Within-section 70% train / 10% validation / 20% test random spot partition (seed 42; seeds 41-43 model initializations; 5,000 shared genes)",
+  "datasets": [
+    {
+      "display": "RHY 1",
+      "code_id": "brain_sleep1",
+      "accession": "GSE217058",
+      "control": "GSM6704284",
+      "target": "GSM6704285",
+      "control_spots": 2108,
+      "target_spots": 2639,
+      "raw_genes": 32285
+    },
+    {
+      "display": "RHY 2",
+      "code_id": "brain_sleep2",
+      "accession": "GSE217058",
+      "control": "GSM6704286",
+      "target": "GSM6704287",
+      "control_spots": 2741,
+      "target_spots": 3128,
+      "raw_genes": 32285
+    },
+    {
+      "display": "RHY 3",
+      "code_id": "brain_sleep3",
+      "accession": "GSE217058",
+      "control": "GSM6704280",
+      "target": "GSM6704281",
+      "control_spots": 2522,
+      "target_spots": 2831,
+      "raw_genes": 32285
+    },
+    {
+      "display": "RHY 4",
+      "code_id": "brain_sleep4",
+      "accession": "GSE217058",
+      "control": "GSM6704282",
+      "target": "GSM6704283",
+      "control_spots": 2752,
+      "target_spots": 2816,
+      "raw_genes": 32285
+    },
+    {
+      "display": "PSAPP",
+      "code_id": "PSAPP",
+      "accession": "GSE203424",
+      "control": "GSM6171784",
+      "target": "GSM6171785",
+      "control_spots": 2731,
+      "target_spots": 3513,
+      "raw_genes": 32285
+    },
+    {
+      "display": "WT",
+      "code_id": "WT",
+      "accession": "GSE203424",
+      "control": "GSM6171782",
+      "target": "GSM6171783",
+      "control_spots": 2549,
+      "target_spots": 3025,
+      "raw_genes": 32285
+    },
+    {
+      "display": "SHH",
+      "code_id": "SHH",
+      "accession": "E-MTAB-11720",
+      "control": "C1",
+      "target": "A1",
+      "control_spots": 4398,
+      "target_spots": 3076,
+      "raw_genes": 33696
+    }
+  ]
+}
