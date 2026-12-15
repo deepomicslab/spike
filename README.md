@@ -44,7 +44,7 @@ python -c "from perturb.models.spike_lrb import Stage1OwnResidual, Stage2LRChann
 
 ## End-to-end numerical verification
 
-To execute a self-contained CPU numerical test from accession/fold manifests (`benchmarks/manifests/`) and raw unpaired spatial coordinates/counts through threshold-positive LR flux construction, two-stage Spike training (`Spike`, `No-graph`, `Non-spatial`, `LR-shuffled`, `Mean-shift`), edge-case guards, and manuscript table verification (`Supplementary Tables 5, 8, 9 and 10`) to a rendered numerical summary panel:
+To execute a self-contained CPU numerical test from accession/fold manifests (`benchmarks/manifests/`) and raw unpaired spatial coordinates/counts through threshold-positive LR flux construction, two-stage Spike training (`Spike`, `No-graph`, `Non-spatial`, `LR-shuffled`, `Mean-shift`), edge-case guards, and manuscript table verification (`Supplementary Tables 3, 4, 5 and 9`) to a rendered numerical summary panel:
 
 ```bash
 python scripts/verify_numerical_pipeline.py

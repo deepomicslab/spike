@@ -12,8 +12,8 @@ Runs on standard CPU in ~5 seconds without external raw data downloads:
      `perturb.models.spike_lrb` (`Spike`, `No-graph`, `Non-spatial`, `LR-shuffled`,
      `Mean-shift`) to numerical panel endpoints, asserting Stage-2 section-wise
      zero-centering, paracrine contrast RMSE reduction, and competing-ligand routing.
-  4. Numerically recomputes manuscript statistics from `benchmarks/tables/` (Table S5
-     dual-background hypergeometric P values, Table S8 BCC 3-fold summary, and Table S10
+  4. Numerically recomputes manuscript statistics from `benchmarks/tables/` (Table S9
+     dual-background hypergeometric P values, Table S3 BCC 3-fold summary, and Table S5
      SHH 5-zone RMSE ordering) and exports `outputs/numerical_verification_report.json`
      plus `outputs/numerical_verification_panel.png`.
 """
@@ -241,14 +241,14 @@ def run_synthetic_paracrine_panel() -> dict:
 
 def verify_manuscript_tables() -> dict:
     t_dir = ROOT / "benchmarks/tables"
-    s5 = pd.read_csv(t_dir / "psapp_dual_background_tableS5.csv")
+    s5 = pd.read_csv(t_dir / "psapp_dual_background_tableS9.csv")
     actin = s5[s5["short_label"] == "Actin filament processes"].iloc[0]
     p_lib = float(stats.hypergeom.sf(int(actin["hits_48"]) - 1, 22022, int(actin["lib_hits_22022"]), 48))
     p_215 = float(stats.hypergeom.sf(int(actin["hits_48"]) - 1, 215, int(actin["elig_hits_215"]), 48))
     assert abs(p_lib - 1.105866e-5) < 1e-9
     assert abs(p_215 - 0.095638) < 1e-4
 
-    s10 = pd.read_csv(t_dir / "shh_5zone_ablations_tableS10.csv")
+    s10 = pd.read_csv(t_dir / "shh_5zone_ablations_tableS5.csv")
     e2f = s10[s10["program"] == "Vo_Mitotic_E2F"].set_index("method")["rmse_5zone"]
     assert float(e2f["Spike (TableS10)"]) < float(e2f["Non-spatial"]) < float(e2f["No-graph"]) < float(e2f["Mean-shift (TableS10)"])
     return {
