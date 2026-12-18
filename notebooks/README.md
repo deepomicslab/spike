@@ -1,14 +1,18 @@
-# Spike manuscript figures
+# Spike notebooks
 
-The notebooks verify SHA-256 checksums and display the finalized manuscript figures (`Figures 1–6` and `Supplementary Figures S1–S22`) from [`../assets/manuscript/`](../assets/manuscript/). For an end-to-end numerical calculation test from fold manifests and unpaired spatial expression matrices to predicted panel metrics, run `python scripts/verify_numerical_pipeline.py` from the repository root.
+Use [run_spike.ipynb](run_spike.ipynb) to exercise the model on generated data. For an optional local fit, set `SPIKE_ARCHIVE` to a processed Visium ZIP as described in the [input specification](../README.md#train-on-a-local-visium-archive).
 
-| Notebook | Contents |
+The eight preview notebooks display PNGs from a local directory. Set `SPIKE_FIGURE_DIR` to its absolute path before launching Jupyter, or place files in the ignored `assets/manuscript/` directory. Without an input directory, the notebooks list the files each cell expects. A supplied directory must contain the requested files. If it contains `sha256.json`, each relative filename must map to the expected SHA-256 digest.
+
+| Notebook | Local inputs relative to the figure directory |
 | --- | --- |
-| [Manuscript overview](current_manuscript.ipynb) | Figures 1–6 overview |
-| [Figure 1](figure1.ipynb) | Complete figure and individual panels (a–e) |
-| [Figure 2](figure2.ipynb) | Complete figure and individual panels (a–e, including observed treated RHY 3 section in c) |
-| [Figure 3](figure3.ipynb) | Niche-dependent response modeling and cross-individual generalization (panels a–h, including signal-to-noise crossover in h) |
-| [Figure 4](figure4.ipynb) | Architectural determinants of spatial response fidelity (panels a–j, including SHH 5-zone interface in j) |
-| [Figure 5](figure5.ipynb) | Reprogramming-associated ligand–receptor signaling in spatial context (panels a–f) |
-| [Figure 6](figure6.ipynb) | Inferred regulatory cascades and perturbation responses (panels a–i) |
-| [Supplementary figures](supplementary_figures.ipynb) | Supplementary Figures S1–S22 |
+| [Main figure overview](current_manuscript.ipynb) | `Figure1.png` through `Figure6.png` |
+| [Figure 1](figure1.ipynb) | `Figure1.png` and `Figure1/A.png` through `E.png` |
+| [Figure 2](figure2.ipynb) | `Figure2.png` and `Figure2/A.png` through `E.png` |
+| [Figure 3](figure3.ipynb) | `Figure3.png` and `Figure3/A.png` through `H.png` |
+| [Figure 4](figure4.ipynb) | `Figure4.png` and `Figure4/A.png` through `J.png` |
+| [Figure 5](figure5.ipynb) | `Figure5.png` and `Figure5/A.png` through `F.png` |
+| [Figure 6](figure6.ipynb) | `Figure6.png` and `Figure6/A.png` through `I.png` |
+| [Supplementary figures](supplementary_figures.ipynb) | `FigureS01.png` through `FigureS22.png` |
+
+From the repository root, run a single preview with `python scripts/execute_figure_notebooks.py --figure 3 --figures-dir /path/to/figures`. Each executed copy stays under the ignored `outputs/` directory.

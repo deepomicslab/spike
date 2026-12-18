@@ -1,37 +1,11 @@
-#!/usr/bin/env python3
-"""Self-contained end-to-end numerical verification & figure-panel reproduction test.
-
-Runs on standard CPU in ~5 seconds without external raw data downloads:
-  1. Verifies specimen-to-fold manifests (`benchmarks/manifests/*.json`), checking
-     exact cell-count conservation and patient/animal-level test disjointness.
-  2. Verifies Methods §4.1-4.2 edge-case guards (all-zero / sparse cells produce zero
-     spurious LR edges; 5-cell detection filter prevents all-zero pathway genes from
-     mapping to 1.0 after 1e-10 flooring).
-  3. Runs an end-to-end unpaired spatial paracrine experiment (`train`/`validation`/`test`
-     x `source`/`target` with two competing ligand-receptor axes) through
-     `perturb.models.spike_lrb` (`Spike`, `No-graph`, `Non-spatial`, `LR-shuffled`,
-     `Mean-shift`) to numerical panel endpoints, asserting Stage-2 section-wise
-     zero-centering, paracrine contrast RMSE reduction, and competing-ligand routing.
-  4. Numerically recomputes manuscript statistics from `benchmarks/tables/` (Table S9
-     dual-background hypergeometric P values, Table S3 BCC 3-fold summary, and Table S5
-     SHH 5-zone RMSE ordering) and exports `outputs/numerical_verification_report.json`
-     plus `outputs/numerical_verification_panel.png`.
-"""
+"""Run a CPU smoke test on generated inputs, without reading or saving study results."""
 from __future__ import annotations
 
 import json
-import os
 import sys
-import tempfile
 from pathlib import Path
 
-os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "spike_mpl_cache"))
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
-from scipy import stats
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,26 +19,6 @@ from perturb.models.spike_lrb import (
     fit_stage1,
     fit_stage2,
 )
-
-
-def verify_manifests() -> dict:
-    bcc = json.loads((ROOT / "benchmarks/manifests/gse291246_bcc_xenium_folds.json").read_text())
-    totals = {s["gsm"]: int(s["segmented_cells"]) for s in bcc["specimens"]}
-    assert len(totals) == 6
-    assert all("lymph" not in s["tissue"].lower() for s in bcc["specimens"])
-
-    for f in bcc["folds"]:
-        tr_g = set(f["train_source"]) | set(f["train_target"])
-        va_g = set(f["validation_source"]) | set(f["validation_target"])
-        te_g = set(f["test_source"]) | set(f["test_target"])
-        assert te_g.isdisjoint(tr_g | va_g), f"Test leakage in {f['fold']}"
-        for gsm in f["train_source"]:
-            assert f["train_source"][gsm] + f["validation_source"][gsm] == totals[gsm]
-        for gsm in f["train_target"]:
-            assert f["train_target"][gsm] + f["validation_target"][gsm] == totals[gsm]
-        for gsm, cnt in {**f["test_source"], **f["test_target"]}.items():
-            assert cnt == totals[gsm]
-    return {"bcc_specimens_verified": 6, "bcc_folds_verified": len(bcc["folds"])}
 
 
 def verify_edge_case_guards() -> dict:
@@ -213,63 +167,10 @@ def run_synthetic_paracrine_panel() -> dict:
     assert summary["Spike"]["dual_axis_specificity_r"] > 0.70, summary
     assert summary["Spike"]["dual_axis_specificity_r"] > summary["LR-shuffled"]["dual_axis_specificity_r"] + 0.35, summary
     assert abs(summary["No-graph"]["dual_axis_specificity_r"]) < 0.25, summary
-
-    # Render clean two-panel diagnostic PNG
-    out_dir = ROOT / "outputs"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    methods = list(summary.keys())
-    colors = ["#B5D1E6", "#E8C7C8", "#FFD7A0", "#DBC9E0", "#A8CBBC"]
-    strokes = ["#3570A4", "#A94442", "#CC7A22", "#7E5290", "#3F7F66"]
-
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.4), dpi=180)
-    for ax, key, ylabel in [
-        (axes[0], "contrast_rmse", "Paracrine contrast RMSE (lower is better)"),
-        (axes[1], "dual_axis_specificity_r", "Dual-axis LR specificity r (higher is better)"),
-    ]:
-        vals = [summary[m][key] for m in methods]
-        ax.bar(methods, vals, color=colors, edgecolor=strokes, linewidth=1.4, width=0.62)
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.set_ylabel(ylabel, fontsize=9)
-        ax.tick_params(axis="x", labelsize=8, rotation=18)
-        ax.tick_params(axis="y", labelsize=8)
-    fig.tight_layout()
-    fig.savefig(out_dir / "numerical_verification_panel.png")
-    plt.close(fig)
     return summary
 
 
-def verify_manuscript_tables() -> dict:
-    t_dir = ROOT / "benchmarks/tables"
-    s5 = pd.read_csv(t_dir / "psapp_dual_background_tableS9.csv")
-    actin = s5[s5["short_label"] == "Actin filament processes"].iloc[0]
-    p_lib = float(stats.hypergeom.sf(int(actin["hits_48"]) - 1, 22022, int(actin["lib_hits_22022"]), 48))
-    p_215 = float(stats.hypergeom.sf(int(actin["hits_48"]) - 1, 215, int(actin["elig_hits_215"]), 48))
-    assert abs(p_lib - 1.105866e-5) < 1e-9
-    assert abs(p_215 - 0.095638) < 1e-4
-
-    s10 = pd.read_csv(t_dir / "shh_5zone_ablations_tableS5.csv")
-    e2f = s10[s10["program"] == "Vo_Mitotic_E2F"].set_index("method")["rmse_5zone"]
-    assert float(e2f["Spike (TableS10)"]) < float(e2f["Non-spatial"]) < float(e2f["No-graph"]) < float(e2f["Mean-shift (TableS10)"])
-    return {
-        "psapp_actin_p_22022": round(p_lib, 8),
-        "psapp_actin_p_215": round(p_215, 6),
-        "shh_mitotic_e2f_rmse": {k: round(float(v), 4) for k, v in e2f.items()},
-    }
-
-
-def main() -> None:
-    report = {
-        "status": "PASS",
-        "manifests": verify_manifests(),
-        "edge_case_guards": verify_edge_case_guards(),
-        "synthetic_paracrine_end_to_end": run_synthetic_paracrine_panel(),
-        "manuscript_table_checks": verify_manuscript_tables(),
-    }
-    out_path = ROOT / "outputs/numerical_verification_report.json"
-    out_path.write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps(report, indent=2))
-
-
 if __name__ == "__main__":
-    main()
+    torch.set_num_threads(1)
+    verify_edge_case_guards()
+    print(json.dumps(run_synthetic_paracrine_panel(), indent=2))

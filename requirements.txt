@@ -1,16 +1,5 @@
-absl-py
-anndata
-h5py
-joblib
-ml-collections
-numpy
-pandas
-pyyaml
-scanpy
-scikit-learn
-scipy
-tables
-tqdm
-
-# Install compatible PyTorch / PyG dependencies separately for your CPU or CUDA runtime.
-# These are shared data/comparator dependencies, not a model environment lockfile.
+# Model, sparse spatial graphs and training from local observations
+numpy>=1.26
+torch>=2.2
+scipy>=1.11
+scikit-learn>=1.4

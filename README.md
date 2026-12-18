@@ -1,83 +1,76 @@
-<p align="center">
-  <img src="assets/spike-icon.svg" width="150" alt="Spike: spatial neighborhoods and expression responses">
-</p>
-<h1 align="center">Spike</h1>
-<p align="center"><b>Spatially informed modeling of cellular reprogramming with Spike</b></p>
-<p align="center">
-  <a href="#installation--setup">Installation</a> ·
-  <a href="#end-to-end-numerical-verification">Numerical verification</a> ·
-  <a href="#reproduce-the-paper-figures">Figure notebooks</a> ·
-  <a href="benchmarks/README.md">Benchmarks &amp; manifests</a> ·
-  <a href="docs/current_spike_model.md">Model architecture</a>
-</p>
+# Spike
 
-## The paper
+**Spatially informed modeling of cellular reprogramming with Spike**
 
-**Spatially informed modeling of cellular reprogramming with Spike**  
-Yingying Yu, Shiying Li, Zhiwen Wang, Wan Nie and Shuaicheng Li  
+Yingying Yu, Shiying Li, Zhiwen Wang, Wan Nie and Shuaicheng Li
+
 Department of Computer Science, City University of Hong Kong
 
-Spike predicts target-state transcriptional profiles on source-tissue coordinates from unpaired spatial transcriptomics data and, in a separate prior-guided step, nominates candidate receptor–transcription factor (TF)–target cascades across spot-level 10x Visium, single-cell MERFISH and cell-segmented 10x Xenium platforms. In Stage 1, each source cell or spot is anchored directly to its baseline transcriptome and the training-population mean shift via a lightweight own-cell residual encoder. With Stage 1 frozen, Stage 2 learns a section-wise zero-centered residual pairing own-cell contrast calibration with receiver-context-gated CellNEST ligand–receptor (LR) channel fluxes constructed from threshold-positive neighbor transcript levels.
+Spike predicts perturbed gene expression at the spatial coordinates of a baseline tissue section. The first stage learns a residual around baseline expression and the population mean shift estimated from training data. The second stage combines an own-cell correction with ligand and receptor expression from neighboring locations.
 
-<p align="center">
-  <img src="assets/manuscript/Figure1.png" width="95%" alt="Spike overview: unpaired inputs, two-stage conditional residual prediction, unpaired contrast supervision and prior-guided cascade inference">
-</p>
+This repository distributes the model and executable notebooks. Study data, fitted weights, predictions, benchmark tables and rendered figures are managed separately. The examples generate their own inputs or read files you provide locally.
 
-## Installation & Setup
+## Installation
 
-Clone this repository and create a Python 3.12 environment:
+Use Python 3.12 in an isolated environment.
 
 ```bash
 git clone https://github.com/deepomicslab/spike.git
 cd spike
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt -r requirements-figures.txt
-python -m ipykernel install --user --name spike-figures --display-name "Spike figures"
+python -m pip install -r requirements.txt
 ```
 
-The published two-stage PyTorch model (`perturb.models.spike_lrb`) depends only on PyTorch and NumPy (no PyTorch Geometric installation required):
+## Run the model
 
-```bash
-python -c "from perturb.models.spike_lrb import Stage1OwnResidual, Stage2LRChannelResidual; print(Stage1OwnResidual.__name__, Stage2LRChannelResidual.__name__)"
-```
-
-## End-to-end numerical verification
-
-To execute a self-contained CPU numerical test from accession/fold manifests (`benchmarks/manifests/`) and raw unpaired spatial coordinates/counts through threshold-positive LR flux construction, two-stage Spike training (`Spike`, `No-graph`, `Non-spatial`, `LR-shuffled`, `Mean-shift`), edge-case guards, and manuscript table verification (`Supplementary Tables 3, 4, 5 and 9`) to a rendered numerical summary panel:
+Run a CPU example without downloading any data.
 
 ```bash
 python scripts/verify_numerical_pipeline.py
 ```
 
-This writes `outputs/numerical_verification_report.json` and `outputs/numerical_verification_panel.png`.
+The script generates independent spatial sections, constructs ligand–receptor channels, fits both stages and checks zero-count profiles, undetected pathway genes and residual centering. All printed metrics describe the synthetic example.
 
-## Dataset names and fold manifests
+The [model implementation](perturb/models/spike_lrb.py) exposes `fit_stage1`, `fit_stage2`, graph construction, channel salience and unsigned intracellular path support. The [spatial utilities](perturb/spatial.py) build sparse graphs and estimate neighborhood and channel contrasts.
 
-| Manuscript display name | Code identifier | Accession |
-| --- | --- | --- |
-| RHY 1–4 | `brain_sleep1`–`brain_sleep4` | `GSE217058` |
-| WT, PSAPP (7-pair & 12-section) | `WT`, `PSAPP` | `GSE203424` |
-| SHH medulloblastoma | `SHH` | `E-MTAB-11720` |
-| MC38 anti-PD-1 (16 mice, 4 folds) | `MC38` | `GSE284989` |
-| Mouse brain LPS MERFISH (19 donors, 3 folds) | `MERFISH_MouseBrain_LPS` | CELLxGENE `31937775-0602-4e52-a799-b6acdd2bac2e` |
-| Human BCC anti-PD-1 10x Xenium (6 biopsies, 3 folds) | `Xenium_HumanBCC_PD1` | `GSE291246` (`GSM8831638–640`, `GSM8831646–648`) |
-
-Exact specimen-to-patient-to-condition-to-fold manifests (including per-fold train/validation/test cell counts for `GSE291246` human BCC Xenium) are stored in [`benchmarks/manifests/`](benchmarks/manifests/).
-
-## Repository layout
-
-- [`perturb/models/spike_lrb.py`](perturb/models/spike_lrb.py) — Published two-stage conditional residual model with LR-channel flux bottleneck (`Stage1OwnResidual`, `Stage2LRChannelResidual`, threshold-positive LR graph/flux builder, per-edge salience, and 1–3-hop intracellular TF-support propagation). Legacy single-stage `ConditionalResidual` is preserved in [`perturb/models/conditional_residual.py`](perturb/models/conditional_residual.py).
-- [`scripts/verify_numerical_pipeline.py`](scripts/verify_numerical_pipeline.py) — Documented CPU numerical test verifying fold manifests, edge-case guards, two-stage paracrine training/ablation endpoints, and manuscript statistical tables.
-- [`benchmarks/`](benchmarks/README.md) — Specimen-to-fold manifests (`benchmarks/manifests/`), paracrine niche scaffolds, cross-individual Visium/MERFISH/Xenium benchmarks, replicate signal-to-noise ceiling and SHH 5-zone interface summary tables (`benchmarks/tables/`).
-- [`benchmarks/revision_checks/`](benchmarks/revision_checks/README.md) — Standalone spatial-buffer holdout audit (`blocked.py`, Supplementary Fig. S22 & Table S11), CPU split replay (`replay.py`), SHH 5-zone panel reproduction (`shh_panel.py`), and MC38 responder analysis (`mc38.py`).
-- [`notebooks/`](notebooks/README.md) & [`assets/manuscript/`](assets/manuscript/) — Checksum-verified Jupyter notebooks and 350-DPI PNG assets for **Figures 1–6** (all **43 individual panels**) and **Supplementary Figures S1–S22**.
-- [`plotting/`](plotting/README.md) — Multi-panel publication plotting scripts (`.pdf`, `.svg`, `.png`, `.drawio`).
-
-## Reproduce the paper figures
-
-Execute all eight notebooks non-interactively from fresh kernels to verify all 77 image SHA-256 digests (`Figures 1–6`, panels, and `Supplementary Figures S1–S22`):
+### Train on a local Visium archive
 
 ```bash
-python scripts/execute_figure_notebooks.py
+python scripts/train.py /path/to/section_pair.zip --seed 42 --save outputs/prediction.npz
+```
+
+Omit `--save` to keep predictions in memory. The script fits a single unpaired section pair on CPU. It uses the supplied splits, reconstructs their graphs and fits the grouping and contrast rules on training data. It selects checkpoints on validation data and predicts on the test source. Published evaluations may use archived contrast definitions. This command fits new predictions.
+
+Supply a ZIP with these entries at the archive root.
+
+| Entry | Required contents |
+| --- | --- |
+| `spots.csv` | Unique `spot_id`, `split`, `role`, `x` and `y` columns |
+| `graphs_5000/lr_identity_order.csv` | Contiguous zero-based `lr_id`, `ligand` and `receptor` columns with symbols present in the panel |
+| `expression/5000/{split}.{role}.npz` | Nonnegative `x` matrix (spots × genes, log1p counts per 10,000), string vectors `ids` and `genes` in matrix order |
+
+Include both `source` and `target` for `train` and `validation`, plus `test.source.npz`. Use the same 5,000 genes in the same order, unique gene symbols after uppercasing, distinct spot coordinates within each section and at least 21 spots in each split. Only the training source determines the 1,000 covariate genes used for grouping. The optional prediction archive contains `prediction`, `ids` and `genes`.
+
+## Notebooks
+
+```bash
+python -m pip install -r requirements-figures.txt
+python -m jupyterlab
+```
+
+Start with [run_spike.ipynb](notebooks/run_spike.ipynb). The [figure notebooks](notebooks/README.md) preview locally supplied images. They do not regenerate study results. Running the batch command writes executed copies under `outputs/executed_notebooks/` and leaves the sources unchanged.
+
+```bash
+python scripts/execute_figure_notebooks.py --model
+python scripts/execute_figure_notebooks.py --figures-dir /path/to/figures
+```
+
+### Keeping outputs local
+
+After interactive use, clear notebook outputs before staging changes. The first command below strips execution counts, outputs, attachments and transient metadata from the source notebooks. The second checks them without writing.
+
+```bash
+python scripts/execute_figure_notebooks.py --clean
+python scripts/execute_figure_notebooks.py --check
 ```

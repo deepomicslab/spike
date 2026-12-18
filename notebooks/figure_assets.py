@@ -1,22 +1,34 @@
-"""Verify a bundled manuscript image and display a notebook-sized preview."""
+"""Read figure previews from a local directory selected by the notebook user."""
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 
-from IPython.display import Image as NotebookImage, display
 from PIL import Image
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets" / "manuscript"
+DEFAULT = Path(__file__).resolve().parents[1] / "assets" / "manuscript"
+
+
+def figure_directory():
+    return Path(os.environ.get("SPIKE_FIGURE_DIR", DEFAULT)).expanduser().resolve()
 
 
 def show_figure(filename):
-    expected = json.loads((ASSETS / "sha256.json").read_text())[filename]
-    raw = (ASSETS / filename).read_bytes()
-    if sha256(raw).hexdigest() != expected:
-        raise ValueError(f"Image checksum mismatch for {filename}")
-    with Image.open(BytesIO(raw)) as image:
+    """Return a displayable preview, checking the local checksum manifest if supplied."""
+    directory = figure_directory()
+    path = (directory / filename).resolve()
+    if not path.is_relative_to(directory):
+        raise ValueError(f"Expected a file inside {directory}")
+    if not path.is_file() and "SPIKE_FIGURE_DIR" not in os.environ and not directory.exists():
+        print(f"Local input required: {filename}. Set SPIKE_FIGURE_DIR to preview it.")
+        return None
+    raw = path.read_bytes()
+    manifest = directory / "sha256.json"
+    if manifest.is_file():
+        expected = json.loads(manifest.read_text(encoding="utf-8")).get(filename)
+        if expected != sha256(raw).hexdigest():
+            raise ValueError(f"Missing or mismatched checksum for {filename}")
+    with Image.open(BytesIO(raw), formats=["PNG"]) as image:
         image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-        preview = BytesIO()
-        image.save(preview, format="PNG")
-    display(NotebookImage(data=preview.getvalue(), format="png"))
+        return image.copy()

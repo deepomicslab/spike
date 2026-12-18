@@ -1,131 +1,121 @@
-"""Comparator training CLI; the current paper model is supplied as source only."""
-import yaml
-import os
-import sys
+"""Fit Spike from a local Visium archive and predict at held-out source coordinates."""
+from __future__ import annotations
+
 import argparse
+import csv
+import io
 from pathlib import Path
+import sys
+import zipfile
 
-sys.path.append(str(Path(__file__).parent.parent))
-import perturb.train as perturb
-from perturb.train.experiment import name_expdir
+import numpy as np
+import torch
 
-PROJECT_ROOT = Path(__file__).parent.parent.resolve()
-print(str(PROJECT_ROOT))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
+from perturb.models import fit_stage1, fit_stage2
+from perturb.spatial import (
+    ROLES, build_flux_contrasts, compute_channel_flux_matrix, make_contrasts, rebuild,
+)
 
-def normalize_repo_path(value):
-    if value is None:
-        return None
-
-    path = Path(value)
-    if path.is_absolute():
-        return str(path)
-
-    if value.startswith("./"):
-        return str((PROJECT_ROOT / value[2:]).resolve())
-    if value.startswith("../"):
-        return str((PROJECT_ROOT / value[3:]).resolve())
-    return str((PROJECT_ROOT / value).resolve())
+FIT_KEYS = tuple((split, role) for split in ("train", "validation") for role in ROLES)
+PREDICT_KEY = ("test", "source")
 
 
-def normalize_outroot(config):
-    outroot = getattr(config, 'outroot', None)
-    if outroot is None:
-        config.outroot = str(PROJECT_ROOT / 'results')
-        return config
+def read_archive(path):
+    """Read observed profiles, spot coordinates and channel names in a common order."""
+    with zipfile.ZipFile(path) as archive:
+        def records(name):
+            with archive.open(name) as stream:
+                return list(csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8-sig")))
 
-    outroot_path = Path(outroot)
-    if outroot_path.is_absolute():
-        config.outroot = str(outroot_path)
-        return config
+        rows = records("spots.csv")
+        spots = {r["spot_id"]: r for r in rows}
+        if len(spots) != len(rows):
+            raise ValueError("Repeated spot identifier")
+        catalog = records("graphs_5000/lr_identity_order.csv")
+        if not catalog or any(int(r["lr_id"]) != i for i, r in enumerate(catalog)):
+            raise ValueError("Channel IDs must start at zero and follow file order")
+        pairs = [(r["ligand"].upper(), r["receptor"].upper()) for r in catalog]
+        data, genes, used = {}, None, set()
+        for key in (*FIT_KEYS, PREDICT_KEY):
+            split, role = key
+            name = f"expression/5000/{split}.{role}.npz"
+            with np.load(io.BytesIO(archive.read(name)), allow_pickle=False) as arrays:
+                x = arrays["x"].astype(np.float32)
+                ids = arrays["ids"].astype(str)
+                names = arrays["genes"].astype(str)
+            if genes is None:
+                genes = names
+            if not np.array_equal(genes, names) or x.shape != (len(ids), len(genes)):
+                raise ValueError(f"Inconsistent feature order or matrix dimensions in {name}")
+            if len(ids) != len(set(ids)) or not used.isdisjoint(ids):
+                raise ValueError(f"Repeated spot in {name}")
+            used.update(ids)
+            if any((spots[i]["split"], spots[i]["role"]) != key for i in ids):
+                raise ValueError(f"Split or condition mismatch in {name}")
+            xy = np.array([[float(spots[i][c]) for c in ("x", "y")] for i in ids])
+            if len(x) <= 20 or not np.isfinite(xy).all() or not np.isfinite(x).all():
+                raise ValueError(f"Expected finite profiles and at least 21 spots in {name}")
+            if (x < 0).any() or (x.sum(axis=1) <= 0).any():
+                raise ValueError(f"Expected nonnegative, nonempty log-normalized profiles in {name}")
+            data[key] = (x, xy)
+    return data, genes, pairs, ids
 
-    # Project configs use relative `../results`, but training/evaluation expect
-    # artifacts under the repository-local results directory.
-    if outroot_path.name == 'results':
-        config.outroot = str(PROJECT_ROOT / 'results')
-    else:
-        config.outroot = str((PROJECT_ROOT / outroot_path).resolve())
-    return config
 
+def fit_predict(data, genes, pairs, seed=42, steps=200):
+    """Refit the training groups, contrasts and both model stages on the supplied split."""
+    x, flux = {}, {}
+    for key in (*FIT_KEYS, PREDICT_KEY):
+        matrix, xy = data[key]
+        edges, attributes = rebuild(matrix, xy, pairs, genes, percentile=98, k=20)
+        x[key] = torch.from_numpy(matrix)
+        flux[key] = torch.from_numpy(compute_channel_flux_matrix(
+            len(matrix), edges, attributes, len(pairs)
+        ))
 
-def normalize_pretrained(config):
-    pretrained = getattr(config, 'pretrained', None)
-    if pretrained:
-        config.pretrained = normalize_repo_path(pretrained)
-    return config
-
-
-def update_args(args, key2):
-    config_path = args.__dict__[key2]
-    config_path = normalize_repo_path(config_path)
-    if os.path.exists(config_path):
-        with open(config_path, 'r') as f:
-            dict = yaml.load(f, Loader=yaml.FullLoader)
-        if dict is None:
-            raise ValueError(f"Config file {config_path} is empty or invalid")
-        for key in dict.keys():
-            args.__dict__[key] = dict[key]
-    else:
-        raise FileNotFoundError(f"Config file not found: {config_path}")
-    return args
+    group = make_contrasts({key: data[key] for key in FIT_KEYS}, genes)
+    if not group["mask"].any():
+        raise ValueError("Select more than 1,000 genes to leave target genes for contrast fitting")
+    lr = build_flux_contrasts(
+        *(item.numpy() for k in FIT_KEYS for item in (x[k], flux[k])), genes, group["mask"]
+    )
+    contrasts = [group["mask"], *(group[f"{s}_{r}"] for s, r in FIT_KEYS), *lr]
+    profiles = [x[key] for key in FIT_KEYS]
+    first = fit_stage1(*profiles, seed=seed, steps=steps)
+    second = fit_stage2(
+        first, *profiles, flux["train", "source"], flux["validation", "source"],
+        *map(torch.from_numpy, contrasts), seed=seed, steps=steps,
+    )
+    with torch.no_grad():
+        hidden, base = first.encode_and_logit(x[PREDICT_KEY])
+        prediction, _ = second(base, hidden, flux[PREDICT_KEY])
+    if not torch.isfinite(prediction).all():
+        raise FloatingPointError("Non-finite prediction")
+    return prediction.numpy()
 
 
 def main():
-    config = parse_arguments()
-    if config.model['name'] == "cellot":
-        train = perturb.train_cellot
-    elif config.model['name'] == "scgen":
-        train = perturb.train_auto_encoder
-    elif config.model['name'] == "prnet":
-        train = perturb.train_prnet
-    elif config.model['name'] == "scgpt":
-        train = perturb.train_scgpt
-    elif config.model['name'] == "state":
-        train = perturb.train_state
-    elif config.model['name'] == "stack":
-        train = perturb.train_stack
-    elif config.model['name'] == "CellNest":
-        train = perturb.train_CellNest
-    elif config.model['name'] == "identity":
-        return
-    elif config.model['name'] == "random":
-        return
-    else:
-        raise ValueError(f"Unsupported comparator model: {config.model['name']}. "
-                         "Current Spike source is documented in docs/current_spike_model.md.")
-    config = normalize_outroot(config)
-    config = normalize_pretrained(config)
-    outdir = name_expdir(config)
-    outdir = outdir.resolve()
-    outdir.mkdir(exist_ok=True, parents=True)
-    with open(outdir / "config.yaml", "w") as f:
-        # Convert argparse.Namespace to dict for YAML serialization
-        config_dict = vars(config) if hasattr(config, '__dict__') else config
-        yaml.dump(config_dict, f, default_flow_style=False)
-    cachedir = outdir / "cache"
-    cachedir.mkdir(exist_ok=True)
-    status = cachedir / "status"
-    status.write_text("running")
-    try:
-        train(outdir, config)
-    except Exception:
-        status.write_text("bugged")
-        print("Training bugged")
-        raise
-    else:
-
-        status.write_text("done")
-        print("Training finished")
-    return
-
-
-def parse_arguments():
-    parser = argparse.ArgumentParser(description='Train a comparator model from an explicit configuration.')
-    parser.add_argument('--config', type=str, required=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path, help="Local processed Visium ZIP")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--steps", type=int, default=200, help="Updates per stage, in multiples of 10")
+    parser.add_argument("--save", type=Path, help="Optional new local NPZ file for predictions")
     args = parser.parse_args()
-    args = update_args(args, "config")
-    return args
+    if args.steps <= 0 or args.steps % 10:
+        parser.error("--steps must be a positive multiple of 10")
+    if args.save and (args.save.suffix != ".npz" or args.save.exists()):
+        parser.error("--save must point to a new .npz file")
+    torch.set_num_threads(1)
+    data, genes, pairs, ids = read_archive(args.archive)
+    prediction = fit_predict(data, genes, pairs, args.seed, args.steps)
+    print(f"Predicted {len(ids)} source spots across {len(genes)} genes")
+    if args.save:
+        args.save.parent.mkdir(parents=True, exist_ok=True)
+        with args.save.open("xb") as stream:
+            np.savez_compressed(stream, prediction=prediction, ids=ids, genes=genes)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
