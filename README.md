@@ -70,12 +70,13 @@ Exact specimen-to-patient-to-condition-to-fold manifests (including per-fold tra
 - [`perturb/models/spike_lrb.py`](perturb/models/spike_lrb.py) — Published two-stage conditional residual model with LR-channel flux bottleneck (`Stage1OwnResidual`, `Stage2LRChannelResidual`, threshold-positive LR graph/flux builder, per-edge salience, and 1–3-hop intracellular TF-support propagation). Legacy single-stage `ConditionalResidual` is preserved in [`perturb/models/conditional_residual.py`](perturb/models/conditional_residual.py).
 - [`scripts/verify_numerical_pipeline.py`](scripts/verify_numerical_pipeline.py) — Documented CPU numerical test verifying fold manifests, edge-case guards, two-stage paracrine training/ablation endpoints, and manuscript statistical tables.
 - [`benchmarks/`](benchmarks/README.md) — Specimen-to-fold manifests (`benchmarks/manifests/`), paracrine niche scaffolds, cross-individual Visium/MERFISH/Xenium benchmarks, replicate signal-to-noise ceiling and SHH 5-zone interface summary tables (`benchmarks/tables/`).
-- [`notebooks/`](notebooks/README.md) & [`assets/manuscript/`](assets/manuscript/) — Checksum-verified Jupyter notebooks and 350-DPI PNG assets for **Figures 1–6** (all **43 individual panels**) and **Supplementary Figures S1–S21**.
+- [`benchmarks/revision_checks/`](benchmarks/revision_checks/README.md) — Standalone spatial-buffer holdout audit (`blocked.py`, Supplementary Fig. S22 & Table S11), CPU split replay (`replay.py`), SHH 5-zone panel reproduction (`shh_panel.py`), and MC38 responder analysis (`mc38.py`).
+- [`notebooks/`](notebooks/README.md) & [`assets/manuscript/`](assets/manuscript/) — Checksum-verified Jupyter notebooks and 350-DPI PNG assets for **Figures 1–6** (all **43 individual panels**) and **Supplementary Figures S1–S22**.
 - [`plotting/`](plotting/README.md) — Multi-panel publication plotting scripts (`.pdf`, `.svg`, `.png`, `.drawio`).
 
 ## Reproduce the paper figures
 
-Execute all eight notebooks non-interactively from fresh kernels to verify all 76 image SHA-256 digests (`Figures 1–6`, panels, and `Supplementary Figures S1–S21`):
+Execute all eight notebooks non-interactively from fresh kernels to verify all 77 image SHA-256 digests (`Figures 1–6`, panels, and `Supplementary Figures S1–S22`):
 
 ```bash
 python scripts/execute_figure_notebooks.py
