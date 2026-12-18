@@ -8,7 +8,7 @@ Department of Computer Science, City University of Hong Kong
 
 Spike predicts perturbed gene expression at the spatial coordinates of a baseline tissue section. The first stage learns a residual around baseline expression and the population mean shift estimated from training data. The second stage combines an own-cell correction with ligand and receptor expression from neighboring locations.
 
-This repository distributes the model and executable notebooks. Study data, fitted weights, predictions, benchmark tables and rendered figures are managed separately. The examples generate their own inputs or read files you provide locally.
+This repository includes the model, executable notebooks and [editable main figures](notebooks/drawio/). The embedded panels can be viewed offline. Study data, fitted weights, predictions and benchmark tables are managed separately.
 
 ## Installation
 
@@ -59,11 +59,11 @@ python -m pip install -r requirements-figures.txt
 python -m jupyterlab
 ```
 
-Start with [run_spike.ipynb](notebooks/run_spike.ipynb). The [figure notebooks](notebooks/README.md) preview locally supplied images. They do not regenerate study results. Running the batch command writes executed copies under `outputs/executed_notebooks/` and leaves the sources unchanged.
+Start with [run_spike.ipynb](notebooks/run_spike.ipynb). Open the [main figure overview](notebooks/current_manuscript.ipynb) to view Figures 1–6. Each [individual notebook](notebooks/README.md) can display the embedded panels or redraw them from local analysis files. Supplementary figures use external PNGs. Running the batch command writes executed copies under `outputs/executed_notebooks/` and leaves the sources unchanged.
 
 ```bash
 python scripts/execute_figure_notebooks.py --model
-python scripts/execute_figure_notebooks.py --figures-dir /path/to/figures
+python scripts/execute_figure_notebooks.py --figure 3
 ```
 
 ### Keeping outputs local

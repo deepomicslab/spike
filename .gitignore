@@ -1,4 +1,4 @@
-# Only publish model source, notebook source and setup instructions.
+# Keep generated outputs and local analysis inputs untracked.
 *
 !/.gitignore
 !/README.md
@@ -16,3 +16,12 @@
 !/notebooks/README.md
 **/.ipynb_checkpoints/
 **/__pycache__/
+
+# The six editable main figures are the only published graphics.
+!/notebooks/drawio/
+!/notebooks/drawio/Figure1_overview.drawio
+!/notebooks/drawio/Figure2_benchmark.drawio
+!/notebooks/drawio/Figure3_generalization.drawio
+!/notebooks/drawio/Figure4_ablation.drawio
+!/notebooks/drawio/Figure5_cci.drawio
+!/notebooks/drawio/Figure6_regulatory.drawio

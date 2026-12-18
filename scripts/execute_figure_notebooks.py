@@ -39,7 +39,7 @@ def main():
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--figure", type=int, choices=range(1, 7), action="append")
     select.add_argument("--model", action="store_true", help="Run only the self-contained model example")
-    parser.add_argument("--figures-dir", type=Path, help="Local PNG directory for figure previews")
+    parser.add_argument("--figures-dir", type=Path, help="Local PNG directory for supplementary previews")
     args = parser.parse_args()
     if args.figures_dir:
         directory = args.figures_dir.expanduser().resolve()
@@ -77,8 +77,11 @@ def main():
         if args.model or source.name == "run_spike.ipynb":
             print(f"Executed model notebook in {target}")
         else:
-            n = sum("image/png" in o.get("data", {}) for c in nb.cells for o in c.get("outputs", []))
-            print(f"{source.name}: {n} local image previews" if n else f"{source.name}: no local figures supplied")
+            n = sum(
+                bool({"image/png", "image/svg+xml"}.intersection(o.get("data", {})))
+                for c in nb.cells for o in c.get("outputs", [])
+            )
+            print(f"{source.name}: {n} figure previews" if n else f"{source.name}: no local figures supplied")
     if args.check or args.clean:
         print(f"Checked {len(paths)} source notebooks")
 
