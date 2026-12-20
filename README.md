@@ -59,7 +59,7 @@ python -m pip install -r requirements-figures.txt
 python -m jupyterlab
 ```
 
-Start with [run_spike.ipynb](notebooks/run_spike.ipynb). Open the [main figure overview](notebooks/current_manuscript.ipynb) to view Figures 1–6. Each [individual notebook](notebooks/README.md) can display the embedded panels or redraw them from local analysis files. Supplementary figures use external PNGs. Running the batch command writes executed copies under `outputs/executed_notebooks/` and leaves the sources unchanged.
+Start with [run_spike.ipynb](notebooks/run_spike.ipynb). Open the [main figure overview](notebooks/current_manuscript.ipynb) to view Figures 1–6. Each [individual notebook](notebooks/README.md) can display the embedded panels or redraw them from local analysis files. Supplementary previews read the manuscript PDFs or external PNGs. Running the batch command writes executed copies under `outputs/executed_notebooks/` and leaves the sources unchanged.
 
 ```bash
 python scripts/execute_figure_notebooks.py --model
@@ -74,3 +74,28 @@ After interactive use, clear notebook outputs before staging changes. The first 
 python scripts/execute_figure_notebooks.py --clean
 python scripts/execute_figure_notebooks.py --check
 ```
+
+## Local verification of the release
+
+The two-stage expression predictor and its training objective are unchanged. The post-fit edge scorer now implements the same normalization as the study analyses. For a shared non-self graph, call `perturb.salience.ensemble_salience([(model, h_own), ...], edges)` with the same edge order for every fit. The single-fit method remains available. The sensitivity norm includes an additive 1e-4. Raw scores are averaged before log1p, population standardization with a 1e-6 standard deviation floor, clipping to [−8, 8] and receiver normalization. Each denominator is four plus the sum of exponentiated incoming scores.
+
+With the figure requirements installed, run the fixture and model checks locally.
+
+```bash
+python scripts/test_release.py
+python scripts/verify_numerical_pipeline.py
+python scripts/execute_figure_notebooks.py --check
+```
+
+The study checks require the original local data. No study data or benchmark tables are distributed with the code. The six editable main figures remain available for offline preview.
+
+```bash
+export SPIKE_DATA_ROOT=/path/to/DrugPerturb
+export SPIKE_MANUSCRIPT_ROOT=/path/to/SpikeTime
+export SPIKE_CHARTS_ROOT=/path/to/SpikeCharts
+export MPLBACKEND=Agg
+python scripts/check_study.py
+python scripts/verify_cells.py
+```
+
+The first command checks study tables and writes a receipt under `outputs/study_checks/` only on success. The second runs the trusted repository notebooks as Python in separate processes. For the Jupyter kernel workflow use `scripts/execute_figure_notebooks.py`. See [notebook inputs and interpretation](notebooks/README.md). Write access is only needed for generated outputs and normal runtime caches.

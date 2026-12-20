@@ -26,6 +26,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from perturb.salience import ensemble_salience
+
 
 def canonicalize_torch(x: torch.Tensor) -> torch.Tensor:
     """Clip to [0, 20], invert log1p, normalize library size to 10^4, and reapply log1p."""
@@ -252,34 +254,34 @@ class Stage2DecomposedResidual(nn.Module):
         return self.forward_prenorm(base_logit, h_own, self.normalize_flux(F_raw))
 
     @torch.no_grad()
-    def compute_edge_salience(
-        self,
-        h_own: torch.Tensor,
-        edges: list[tuple[int, int, int, float]],
-    ) -> np.ndarray:
-        """Compute receiver-normalized per-edge channel salience weights w_e (Methods §4.1)."""
+    def raw_edge_salience(self, h_own: torch.Tensor,
+                          edges: list[tuple[int, int, int, float]]) -> np.ndarray:
+        """Return one raw score per (sender, receiver, channel, flux) tuple."""
         if not self.include_lr_branch or not edges:
             return np.zeros(len(edges), dtype=np.float32)
-        c_norm = torch.linalg.vector_norm(self.niche_lr_out.weight, ord=2, dim=0)  # [width]
-        gates = 1.0 + torch.tanh(self.ctx_gate(h_own))  # [N, width]
-        phi_w = self.phi.weight  # [width, C_LR]
+        if self.is_dense_knn:
+            raise ValueError("Channel salience requires ligand–receptor features")
+        c_norm = torch.linalg.vector_norm(self.niche_lr_out.weight, dim=0)
+        gate = 1.0 + torch.tanh(self.ctx_gate(h_own))
+        scores = np.empty(len(edges), dtype=np.float32)
+        for start in range(0, len(edges), 65536):
+            part = edges[start:start + 65536]
+            sender, receiver, channel, flux = (np.asarray(col) for col in zip(*part))
+            if (any(a.dtype.kind not in "iu" or (a < 0).any() for a in (sender, receiver, channel))
+                    or (sender == receiver).any() or max(sender.max(), receiver.max()) >= len(h_own)
+                    or channel.max() >= self.phi.in_features or not np.isfinite(flux).all()
+                    or (flux < 0).any()):
+                raise ValueError("Invalid non-self ligand–receptor edge")
+            sensitivity = gate[receiver] * self.phi.weight.T[channel] * c_norm
+            gain = torch.linalg.vector_norm(sensitivity, dim=1) + 1e-4
+            scores[start:start + len(part)] = gain.cpu().numpy() * flux
+        return scores
 
-        raw_scores = np.empty(len(edges), dtype=np.float64)
-        receivers = np.empty(len(edges), dtype=np.int64)
-        for idx, (_, ir, ch, flux_w) in enumerate(edges):
-            sens_vec = c_norm * gates[ir] * phi_w[:, ch]
-            raw_scores[idx] = float(torch.linalg.vector_norm(sens_vec, ord=2).item()) * float(flux_w)
-            receivers[idx] = ir
-
-        salience = np.zeros(len(edges), dtype=np.float32)
-        for ir in np.unique(receivers):
-            m = receivers == ir
-            vals = raw_scores[m]
-            mx = max(0.0, float(vals.max()))
-            exps = np.exp(vals - mx)
-            denom = np.exp(0.0 - mx) + float(exps.sum())  # unit self-loop anchor exp(0) = 1
-            salience[m] = (exps / denom).astype(np.float32)
-        return salience
+    @torch.no_grad()
+    def compute_edge_salience(self, h_own: torch.Tensor,
+                              edges: list[tuple[int, int, int, float]]) -> np.ndarray:
+        """Single-fit score. Use ensemble_salience for the multi-seed analysis."""
+        return ensemble_salience([(self, h_own)], edges)
 
 
 Stage2LRChannelResidual = Stage2DecomposedResidual

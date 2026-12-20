@@ -55,6 +55,7 @@ def apply_nature_style():
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
+        "svg.hashsalt": "spike",
         "savefig.transparent": False,
         "savefig.facecolor": "white",
         "figure.facecolor": "white",
@@ -68,7 +69,9 @@ def save_panel(fig, out_dir: Path, stem: str, embed_kind: str = "svg", png_dpi: 
     fig.savefig(png_path, dpi=png_dpi, bbox_inches="tight", pad_inches=0.03)
     svg_path = out_dir / f"{stem}.svg"
     if embed_kind == "svg":
-        fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.03)
+        fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.03, metadata={"Date": None})
+        fig.savefig(svg_path.with_suffix(".pdf"), bbox_inches="tight", pad_inches=0.03,
+                    dpi=450, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     return {"embed_kind": embed_kind, "embed_path": str(svg_path if embed_kind == "svg" else png_path), "png_path": str(png_path)}
 
@@ -185,6 +188,9 @@ def assemble_drawio(
     ET.indent(mxfile, space="  ")
     ET.ElementTree(mxfile).write(out_drawio, encoding="utf-8", xml_declaration=True)
 
+    if tab_name in {"Figure4_ablation", "Figure5_cci", "Figure6_regulatory"}:
+        paper_pdf(panels, page_w, page_h, out_drawio.with_suffix(".pdf"))
+
     # Render composite preview PNG for visual QA
     if out_preview_png is not None:
         out_preview_png.parent.mkdir(parents=True, exist_ok=True)
@@ -214,3 +220,28 @@ def assemble_drawio(
         canvas.save(out_preview_png)
 
     return {"drawio": str(out_drawio), "preview_png": str(out_preview_png) if out_preview_png else None, "panels": summary_panels}
+
+
+def paper_pdf(panels, width, height, path):
+    """Use the draw.io geometry and the vector or raster panel from this run."""
+    import pymupdf as pdf
+
+    with pdf.open() as doc:
+        page = doc.new_page(width=width, height=height)
+        for p in panels:
+            x, y = p["x"], p["y"]
+            source = Path(p["embed_path"])
+            if source.suffix == ".svg":
+                with pdf.open(source.with_suffix(".pdf")) as panel:
+                    w, h = panel[0].rect.width, panel[0].rect.height
+                    scale = min(p["w"] / w, p["h"] / h)
+                    page.show_pdf_page(pdf.Rect(x, y, x+w*scale, y+h*scale), panel, 0)
+            else:
+                with Image.open(source) as raster:
+                    w, h = raster.size
+                scale = min(p["w"] / w, p["h"] / h)
+                page.insert_image(pdf.Rect(x, y, x+w*scale, y+h*scale), filename=str(source))
+            if p["letter"].strip():
+                page.insert_text((x+p.get("label_dx", -2), y+p.get("label_dy", -11)+9),
+                                 p["letter"], fontname="hebo", fontsize=10)
+        doc.save(path, garbage=4, deflate=True, no_new_id=True)
