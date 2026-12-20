@@ -99,3 +99,7 @@ python scripts/verify_cells.py
 ```
 
 The first command checks study tables and writes a receipt under `outputs/study_checks/` only on success. The second runs the trusted repository notebooks as Python in separate processes. For the Jupyter kernel workflow use `scripts/execute_figure_notebooks.py`. See [notebook inputs and interpretation](notebooks/README.md). Write access is only needed for generated outputs and normal runtime caches.
+
+## SVG figures
+
+All six editable main figures embed self-contained vector graphics. The manuscript page in Figure 1 is accompanied by a computational example page. Notebook-generated maps use vector markers and heatmaps use quadrilateral cells. Run python scripts/check_vectors.py to verify the publications' main-figure sources. For supplementary SVG previews, point SPIKE_MANUSCRIPT_ROOT at the directory containing SpikeVector. For details see [figure documentation](notebooks/README.md).

@@ -62,27 +62,75 @@ def apply_nature_style():
     })
 
 
-def save_panel(fig, out_dir: Path, stem: str, embed_kind: str = "svg", png_dpi: int = 600):
-    """Save a panel figure to both SVG (if vector) and 600-dpi PNG (for preview / raster embed)."""
+def vector_heatmap(ax, values, **scale):
+    """Center all cells on integer ticks and put row zero at the top."""
+    import numpy as np
+    rows, cols = values.shape
+    m = ax.pcolormesh(np.arange(cols+1)-0.5, np.arange(rows+1)-0.5, values,
+                      shading="flat", edgecolors="face", linewidth=0.04,
+                      antialiased=False, rasterized=False, **scale)
+    ax.set_xlim(-0.5, cols-0.5)
+    ax.set_ylim(rows-0.5, -0.5)
+    ax.set_aspect("auto")
+    return m
+
+
+def assert_vector(raw):
+    """Reject raster references, external assets and broken internal links."""
+    import re
+    svg = ET.fromstring(raw)
+    if not svg.tag.endswith("}svg"):
+        raise ValueError("Expected SVG")
+    names = {el.get("id") for el in svg.iter() if el.get("id")}
+    targets = set()
+    for el in svg.iter():
+        if el.tag.split("}")[-1] in {"image","foreignObject","feImage","script"}:
+            raise ValueError("Non-vector SVG element")
+        for key, val in el.attrib.items():
+            if key.split("}")[-1] == "href":
+                if not val.startswith("#"):
+                    raise ValueError("External reference")
+                targets.add(val[1:])
+    text = raw.decode("utf8")
+    if "data:image" in text or "@import" in text:
+        raise ValueError("Nested bitmap or remote style")
+    for val in re.findall(r"url\(([^)]*)\)", text):
+        if not val.startswith("#"):
+            raise ValueError("External paint source")
+        targets.add(val[1:])
+    if targets - names:
+        raise ValueError(f"Missing SVG references: {targets - names}")
+
+
+def save_panel(fig, out_dir: Path, stem: str, embed_kind: str = "svg", png_dpi: int = 600, bounds="tight", close=True):
+    """Write the live plot as native vector geometry. PNGs are only used for local QA."""
+    if embed_kind != "svg":
+        raise ValueError("Only native SVG panels can be embedded")
     out_dir.mkdir(parents=True, exist_ok=True)
     png_path = out_dir / f"{stem}.png"
-    fig.savefig(png_path, dpi=png_dpi, bbox_inches="tight", pad_inches=0.03)
     svg_path = out_dir / f"{stem}.svg"
-    if embed_kind == "svg":
-        fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.03, metadata={"Date": None})
-        fig.savefig(svg_path.with_suffix(".pdf"), bbox_inches="tight", pad_inches=0.03,
-                    dpi=450, metadata={"CreationDate": None, "ModDate": None})
-    plt.close(fig)
-    return {"embed_kind": embed_kind, "embed_path": str(svg_path if embed_kind == "svg" else png_path), "png_path": str(png_path)}
+    for ax in fig.axes:
+        ax.set_rasterization_zorder(None)
+        for artist in ax.collections:
+            artist.set_rasterized(False)
+        if ax.images:
+            raise ValueError(f"{stem} has a bitmap artist")
+    opts = dict(bbox_inches=bounds, pad_inches=0.03, facecolor="white")
+    fig.savefig(png_path, dpi=png_dpi, **opts)
+    fig.savefig(svg_path, metadata={"Date": None}, **opts)
+    assert_vector(svg_path.read_bytes())
+    fig.savefig(svg_path.with_suffix(".pdf"), **opts, metadata={"CreationDate": None, "ModDate": None})
+    if close:
+        plt.close(fig)
+    return {"embed_kind":"svg", "embed_path":str(svg_path), "png_path":str(png_path)}
 
 
 def _data_uri(path: Path) -> str:
     raw = path.read_bytes()
     b64 = base64.b64encode(raw).decode("ascii")
     if path.suffix.lower() == ".svg":
+        assert_vector(raw)
         return f"data:image/svg+xml;base64,{b64}"
-    elif path.suffix.lower() == ".png":
-        return f"data:image/png;base64,{b64}"
     raise ValueError(f"Unsupported embed suffix: {path.suffix}")
 
 
@@ -95,11 +143,11 @@ def assemble_drawio(
     out_preview_png: Path | None = None,
     preview_scale: float = 3.0,
 ) -> dict[str, Any]:
-    """Assemble a clean programmatic .drawio with one layer per panel and embedded SVG/PNG images.
+    """Assemble a clean programmatic .drawio with one layer per panel and embedded vector panels.
 
     Each panel dict has:
       letter: str (e.g. 'a')
-      embed_path: Path | str (.svg or .png)
+      embed_path: Path | str (.svg)
       png_path: Path | str (for composite preview PNG)
       x, y, w, h: float (in pt on page_w x page_h canvas)
       label_dx, label_dy: optional offset for panel letter (default (-2, -10))
@@ -108,7 +156,7 @@ def assemble_drawio(
 
     mxfile = ET.Element("mxfile", {
         "host": "Electron",
-        "agent": "Spike Programmatic Builder 2026-12-19",
+        "agent": "Spike vector export",
         "compressed": "false",
     })
     diagram = ET.SubElement(mxfile, "diagram", {
@@ -160,7 +208,7 @@ def assemble_drawio(
             "as": "geometry",
         })
 
-        # Embedded programmatic SVG or 600-dpi PNG
+        # Embedded programmatic SVG
         ep = Path(p["embed_path"])
         uri = _data_uri(ep)
         img_cell = ET.SubElement(root, "mxCell", {
@@ -188,7 +236,7 @@ def assemble_drawio(
     ET.indent(mxfile, space="  ")
     ET.ElementTree(mxfile).write(out_drawio, encoding="utf-8", xml_declaration=True)
 
-    if tab_name in {"Figure4_ablation", "Figure5_cci", "Figure6_regulatory"}:
+    if panels:
         paper_pdf(panels, page_w, page_h, out_drawio.with_suffix(".pdf"))
 
     # Render composite preview PNG for visual QA
@@ -223,7 +271,7 @@ def assemble_drawio(
 
 
 def paper_pdf(panels, width, height, path):
-    """Use the draw.io geometry and the vector or raster panel from this run."""
+    """Use the draw.io geometry and the vector panel from this run."""
     import pymupdf as pdf
 
     with pdf.open() as doc:
@@ -231,16 +279,12 @@ def paper_pdf(panels, width, height, path):
         for p in panels:
             x, y = p["x"], p["y"]
             source = Path(p["embed_path"])
-            if source.suffix == ".svg":
-                with pdf.open(source.with_suffix(".pdf")) as panel:
-                    w, h = panel[0].rect.width, panel[0].rect.height
-                    scale = min(p["w"] / w, p["h"] / h)
-                    page.show_pdf_page(pdf.Rect(x, y, x+w*scale, y+h*scale), panel, 0)
-            else:
-                with Image.open(source) as raster:
-                    w, h = raster.size
+            with pdf.open(source.with_suffix(".pdf")) as panel:
+                if panel[0].get_images(full=True):
+                    raise ValueError(f"PDF has a raster image: {source}")
+                w, h = panel[0].rect.width, panel[0].rect.height
                 scale = min(p["w"] / w, p["h"] / h)
-                page.insert_image(pdf.Rect(x, y, x+w*scale, y+h*scale), filename=str(source))
+                page.show_pdf_page(pdf.Rect(x, y, x+w*scale, y+h*scale), panel, 0)
             if p["letter"].strip():
                 page.insert_text((x+p.get("label_dx", -2), y+p.get("label_dy", -11)+9),
                                  p["letter"], fontname="hebo", fontsize=10)

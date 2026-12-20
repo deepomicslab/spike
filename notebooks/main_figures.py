@@ -1,4 +1,4 @@
-"""Preview the embedded panels of Spike's uncompressed, single-page draw.io files."""
+"""Preview the embedded panels of Spike's uncompressed draw.io files."""
 from __future__ import annotations
 
 from base64 import b64decode, b64encode
@@ -48,7 +48,16 @@ class Figure:
 
     def __init__(self, path):
         source = Path(path)
-        model = ET.parse(source).find("diagram/mxGraphModel")
+        root = ET.parse(source)
+        model = root.find("diagram/mxGraphModel")
+        self.print_page = None
+        if model is not None and (sheet := model.find("root/mxCell[@id='sheet']")) is not None:
+            uri = sheet.attrib["style"].split("image=", 1)[1].rstrip(";")
+            if not re.fullmatch(r"data:image/svg\+xml;base64,[A-Za-z0-9+/]+=*", uri):
+                raise ValueError("Unexpected overview image")
+            size = tuple(float(model.attrib[k]) for k in ("pageWidth", "pageHeight"))
+            self.print_page = Preview([("image", uri, (0, 0, *size))], size)
+            model = root.find("diagram[@name='Computational examples']/mxGraphModel")
         if model is None:
             raise ValueError(f"Expected an uncompressed figure in {source}")
         self.page = tuple(float(model.attrib[k]) for k in ("pageWidth", "pageHeight"))
@@ -78,7 +87,7 @@ class Figure:
     def preview(self, *keys):
         """Show the page, or stack the requested panels at their original aspect ratios."""
         if not keys:
-            return Preview(self.items, self.page)
+            return self.print_page or Preview(self.items, self.page)
         return Preview([self.panels[k] for k in keys])
 
     def extract(self, key):

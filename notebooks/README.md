@@ -4,16 +4,16 @@
 
 ## Main figures
 
-Open the [overview](current_manuscript.ipynb) and run all cells to view the six figures. Each notebook below displays the individual panels and the assembled page directly from the editable draw.io document. The documents contain 43 lettered panels and a separate legend for Figure 3. Dense spatial maps use 600 dpi PNGs. The other panels and the shared legend use SVG.
+Open the [overview](current_manuscript.ipynb) and run all cells to view the six figures. Each notebook below displays the individual panels and the assembled page directly from the editable draw.io document. The documents contain 43 lettered panels and a separate legend for Figure 3. Every panel and the shared legend is a native vector SVG. Figure 1 has a separate first page for the manuscript illustration. The second page contains the five computational examples. The main overview displays the first page. The plotting notebook builds the second page.
 
-| Figure | Notebook | Editable source | PNG panels |
+| Figure | Notebook | Editable source | SVG layers |
 | --- | --- | --- | --- |
-| 1. Overview | [Panel code](figure1.ipynb) | [Figure1_overview.drawio](drawio/Figure1_overview.drawio) | a |
-| 2. Benchmarking | [Panel code](figure2.ipynb) | [Figure2_benchmark.drawio](drawio/Figure2_benchmark.drawio) | c |
-| 3. Generalization | [Panel code](figure3.ipynb) | [Figure3_generalization.drawio](drawio/Figure3_generalization.drawio) | a, e, f |
-| 4. Ablations | [Panel code](figure4.ipynb) | [Figure4_ablation.drawio](drawio/Figure4_ablation.drawio) | e, f |
-| 5. Cell–cell communication | [Panel code](figure5.ipynb) | [Figure5_cci.drawio](drawio/Figure5_cci.drawio) | c, d |
-| 6. Regulatory cascades | [Panel code](figure6.ipynb) | [Figure6_regulatory.drawio](drawio/Figure6_regulatory.drawio) | a, g |
+| 1. Overview | [Panel code](figure1.ipynb) | [Figure1_overview.drawio](drawio/Figure1_overview.drawio) | 1 + 5 |
+| 2. Benchmarking | [Panel code](figure2.ipynb) | [Figure2_benchmark.drawio](drawio/Figure2_benchmark.drawio) | 5 |
+| 3. Generalization | [Panel code](figure3.ipynb) | [Figure3_generalization.drawio](drawio/Figure3_generalization.drawio) | 8 + legend |
+| 4. Ablations | [Panel code](figure4.ipynb) | [Figure4_ablation.drawio](drawio/Figure4_ablation.drawio) | 10 |
+| 5. Cell–cell communication | [Panel code](figure5.ipynb) | [Figure5_cci.drawio](drawio/Figure5_cci.drawio) | 6 |
+| 6. Regulatory cascades | [Panel code](figure6.ipynb) | [Figure6_regulatory.drawio](drawio/Figure6_regulatory.drawio) | 9 |
 
 Each panel occupies its own layer. Open the document in diagrams.net to adjust placement and labels. To retrieve the original bytes of panel b after running a figure notebook's first code cell, use `raw, extension = figure.extract("b")`. The separate legend in Figure 3 uses the key `legend`.
 
@@ -29,7 +29,7 @@ export SPIKE_MANUSCRIPT_ROOT=/path/to/SpikeTime
 python scripts/execute_figure_notebooks.py --figure 5
 ```
 
-The rebuilt panels, previews and editable documents are written to `outputs/main_figures/`. Figures 4–6 also produce PDF sheets from the same vector and raster panels as the editable figures. The distributed sources remain untouched. Unset `SPIKE_DATA_ROOT` to return to viewing the distributed files.
+The rebuilt panels, previews and editable documents are written to `outputs/main_figures/`. All six plotting notebooks produce vector PDF previews of their plots. For Figure 1 the computational overview remains separate from the manuscript illustration. Figure 1d reuses the complete training-selected 12 by 14 matrix from the same procedure as Figure 6d. The distributed sources remain untouched. Unset `SPIKE_DATA_ROOT` to return to viewing the distributed files.
 
 ## Supplementary figures
 
@@ -46,4 +46,8 @@ The rebuilt panels, previews and editable documents are written to `outputs/main
 
 ## Supplementary checks
 
-When `SPIKE_MANUSCRIPT_ROOT` is set, its `SupplementaryFigures/SpikeDataS1.pdf` through `SpikeDataS22.pdf` take precedence over generic PNG previews. For S7 the notebook requires `SupplementaryFigures/SpikePairCorrelations.pdf` and checks its release digest. For the other figures, setting `SPIKE_CHARTS_ROOT` checks each PDF against `checks/embedded.csv` in the numerical chart archive. With both study and chart inputs, the notebook generates S7 from raw predictions and target pairs selected on the training split only. Reproducibility checks cover S6, S9, S11, the MERFISH upper quartile, S15–16, S18–20 and MC38. S18 preserves its dataset-specific module assignments as a fixed reference. S11 is checked using all seed-level records. S19–20 are checked against the stored network inputs. Existing images without the required numerical archives provide previews only.
+The manuscript folder SpikeVector contains the SVG subdirectory or the numbered SpikeSVG zip files. When present, these verified SVGs take priority for all 22 supplementary previews. The notebook can also use the standalone figures supplied with a previous manuscript copy. In that layout the `SupplementaryFigures/SpikeDataS1.pdf` through `SpikeDataS22.pdf` take precedence over generic PNG previews. For S7 the notebook requires `SupplementaryFigures/SpikePairCorrelations.pdf` and checks its release digest. For the other figures, setting `SPIKE_CHARTS_ROOT` checks each PDF against `checks/embedded.csv` in the numerical chart archive. With both study and chart inputs, the notebook generates S7 from raw predictions and target pairs selected on the training split only. Reproducibility checks cover S6, S9, S11, the MERFISH upper quartile, S15–16, S18–20 and MC38. S18 preserves its dataset-specific module assignments as a fixed reference. S11 is checked using all seed-level records. S19–20 are checked against the stored network inputs. Existing images without the required numerical archives provide previews only.
+
+## Vector validation
+
+Run python scripts/check_vectors.py from the repository root to inspect every source. The check rejects bitmaps, external SVG assets and invalid internal references. Rebuild the six notebooks with the study inputs and run python scripts/check_vectors.py --rebuilt to compare their SVGs to the distributed panels in the same environment. The manuscript illustration is separately designed. Figure 3h uses 55% background opacity. To regenerate the eight layers of Supplementary Figure 7 use python scripts/vector_s7.py with the study inputs. The other supplementary figures can be viewed with the manuscript package. The repository does not distribute the study archives.

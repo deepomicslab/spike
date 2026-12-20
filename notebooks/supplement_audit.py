@@ -154,7 +154,7 @@ def check_auxiliary(root, charts, out):
     return m
 
 
-def render_s7(points, summary, directory):
+def render_s7(points, summary, directory, export_axes=None):
     """Plot the training-selected pairs. Undefined correlations stay explicitly missing."""
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MaxNLocator
@@ -193,6 +193,8 @@ def render_s7(points, summary, directory):
     for ext in ['pdf','png']:
         metadata = {'CreationDate': None, 'ModDate': None} if ext == 'pdf' else None
         fig.savefig(directory/f'FigureS07.{ext}',dpi=350,bbox_inches='tight',metadata=metadata)
+    if export_axes is not None:
+        export_axes(fig, axes)
     plt.close(fig)
 
 
