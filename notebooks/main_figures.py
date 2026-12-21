@@ -43,6 +43,15 @@ class Preview:
         return ET.tostring(root, encoding="unicode")
 
 
+def _preview_uri(cell):
+    """Convert an mxGraph SVG style value into a browser data URI."""
+    parts = cell.attrib["style"].split(";")
+    uri, = (part[6:] for part in parts if part.startswith("image="))
+    if not re.fullmatch(r"data:image/svg\+xml,[A-Za-z0-9+/]+=*", uri):
+        raise ValueError(f"Invalid draw.io SVG in {cell.get('id')}")
+    return uri.replace("svg+xml,", "svg+xml;base64,", 1)
+
+
 class Figure:
     """Read only image cells and panel letters, using the supplied layout coordinates."""
 
@@ -52,9 +61,7 @@ class Figure:
         model = root.find("diagram/mxGraphModel")
         self.print_page = None
         if model is not None and (sheet := model.find("root/mxCell[@id='sheet']")) is not None:
-            uri = sheet.attrib["style"].split("image=", 1)[1].rstrip(";")
-            if not re.fullmatch(r"data:image/svg\+xml;base64,[A-Za-z0-9+/]+=*", uri):
-                raise ValueError("Unexpected overview image")
+            uri = _preview_uri(sheet)
             size = tuple(float(model.attrib[k]) for k in ("pageWidth", "pageHeight"))
             self.print_page = Preview([("image", uri, (0, 0, *size))], size)
             model = root.find("diagram[@name='Computational examples']/mxGraphModel")
@@ -74,9 +81,7 @@ class Figure:
                 if letter.strip():
                     self.items.append(("label", letter, box))
                 continue
-            uri = cell.attrib["style"].split("image=", 1)[1].rstrip(";")
-            if not re.fullmatch(r"data:image/(?:svg\+xml|png);base64,[A-Za-z0-9+/]+=*", uri):
-                raise ValueError(f"Expected an embedded image in {source}, panel {key}")
+            uri = _preview_uri(cell)
             if key in self.panels:
                 raise ValueError(f"Duplicate panel {key}")
             self.panels[key] = ("image", uri, box)

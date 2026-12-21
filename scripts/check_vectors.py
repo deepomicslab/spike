@@ -21,14 +21,23 @@ def check(path, number, letters, rebuilt):
     if len(cells) != len(keys) + int(number == 1):
         raise ValueError(f'Unexpected image count in {path}')
     for cell in cells:
-        uri = cell.attrib['style'].split('image=', 1)[1].rstrip(';')
+        uri, = (field[6:] for field in cell.attrib['style'].split(';') if field.startswith('image='))
         prefix, data = uri.split(',', 1)
-        if prefix != 'data:image/svg+xml;base64':
+        if prefix != 'data:image/svg+xml':
             raise ValueError(f'Unexpected content in {path}')
         assert_vector(b64decode(data, validate=True))
     if rebuilt:
         output = ROOT/'outputs/main_figures'
         other = Figure(output/'drawio'/path.name)
+        if number in (2, 3):
+            from manuscript_layout import PANELS, PAGES
+            if fig.page != PAGES[number][:2] or fig.page != other.page:
+                raise ValueError(f'Unexpected page size in {path}')
+            if fig.items != other.items:
+                raise ValueError(f'Layout or panel changed in {path}')
+            for key in keys:
+                if fig.panels[key][2] != PANELS[f'{number}{key}'][:4]:
+                    raise ValueError(f'Panel bounds changed in {path}, {key}')
         for key in keys:
             name = 'legend' if key == 'legend' else 'panel_'+key
             svg = output/'panels'/f'fig{number}'/f'fig{number}_{name}.svg'

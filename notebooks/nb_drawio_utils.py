@@ -130,7 +130,9 @@ def _data_uri(path: Path) -> str:
     b64 = base64.b64encode(raw).decode("ascii")
     if path.suffix.lower() == ".svg":
         assert_vector(raw)
-        return f"data:image/svg+xml;base64,{b64}"
+        # mxGraph uses semicolons to separate style attributes. Its image
+        # field expects a comma before the payload and supplies base64 itself.
+        return f"data:image/svg+xml,{b64}"
     raise ValueError(f"Unsupported embed suffix: {path.suffix}")
 
 
@@ -166,7 +168,9 @@ def assemble_drawio(
     model = ET.SubElement(diagram, "mxGraphModel", {
         "dx": "0",
         "dy": "0",
-        "grid": "1",
+        "grid": "0",
+        "background": "#FFFFFF",
+        "adaptiveColors": "none",
         "gridSize": "10",
         "guides": "1",
         "tooltips": "1",
@@ -188,7 +192,7 @@ def assemble_drawio(
     for p in panels:
         letter = p["letter"]
         lid = f"layer_{letter}"
-        ET.SubElement(root, "mxCell", {"id": lid, "parent": "0", "value": f"Panel {letter}"})
+        ET.SubElement(root, "mxCell", {"id": lid, "parent": "0", "value": f"Panel {letter}" if letter.strip() else "Legend"})
 
         # Panel letter (editable Nature bold lowercase)
         lx = p["x"] + p.get("label_dx", -2.0)
@@ -225,6 +229,10 @@ def assemble_drawio(
             "height": f"{p['h']:.2f}",
             "as": "geometry",
         })
+        # The editable letter stays above the opaque SVG page in the editor.
+        root.remove(lbl)
+        if letter.strip():
+            root.append(lbl)
         summary_panels.append({
             "letter": letter,
             "format": ep.suffix.lstrip("."),
