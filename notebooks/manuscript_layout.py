@@ -41,14 +41,7 @@ AXES = {
            (196.4, 65.17, 4.73, 96.63)],
     "3b": [(270.87, 51.29, 91.87, 124.40), (391.98, 51.29, 91.87, 124.40)],
     "3c": [(539.53, 51.29, 68.21, 124.40), (618.87, 51.29, 68.21, 124.40)],
-    "3d": [(41.19, 239.33, 149.64, 125.56)],
-    "3e": [(202, 254, 89, 99), (261.1, 321.6, 27.8, 37.6),
-           (293.14, 255.53, 4.87, 93.15), (347.43, 239.33, 91.87, 125.56)],
-    "3f": [(451.2, 254.7, 87.6, 98), (509.7, 321.6, 28, 37.6),
-           (540.92, 255.53, 4.87, 93.15), (582.68, 239.33, 44.54, 125.56),
-           (645.32, 239.33, 44.54, 125.56)],
-    "3g": [(66.25, 424.49, 107.88, 124.40), (210.32, 424.49, 104.4, 124.40)],
-    "3h": [(368.8, 425, 139.2, 114), (535.4, 425, 139.2, 114)],
+
 }
 
 
@@ -80,18 +73,8 @@ def plot_panel(fig, out_dir, key):
             loc = ((85.75, 119.5, 156.55)[i] - x) / width
             line.set_data([loc, loc], [.07, .92])
         fig.axes[-1].yaxis.labelpad = 3
-    if key in ("3e", "3f"):
-        fig.axes[0].texts[0].set_fontsize(6.65)
-        fig.axes[2].yaxis.labelpad = -2.1
     if key == "3c":
         fig.axes[1].tick_params(axis="y", length=0)
-    if key == "3f":
-        for ax in fig.axes[-2:]:
-            ax.tick_params(axis="y", labelsize=6.45, pad=1.15)
-            ax.title.set_fontsize(6.7)
-    if key == "3h":
-        fig.texts[0].set_position(((521.7-x)/width, (height-143)/height))
-        fig.texts[0].set_fontsize(7)
     # Outlined glyphs avoid differences in label metrics in independent SVG viewers.
     name = "fig3_legend" if key == "3legend" else f"fig{key[0]}_panel_{key[1]}"
     with mpl.rc_context({"svg.fonttype": "path"}):
@@ -109,5 +92,6 @@ def assemble_plate(number, plots, output):
                          x=x, y=y, w=w, h=h, label_dx=lx-x, label_dy=ly-y))
     folder = Path(output) / "drawio"
     path = folder / (name + ".drawio")
-    assemble_drawio(width, height, name, rows, path, folder / (name + "_preview.png"))
+    assemble_drawio(width, height, name, rows, path, folder / (name + "_preview.png"),
+                    fill_boxes=(number == 3))
     return path

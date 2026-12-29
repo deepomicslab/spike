@@ -144,6 +144,7 @@ def assemble_drawio(
     out_drawio: Path,
     out_preview_png: Path | None = None,
     preview_scale: float = 3.0,
+    fill_boxes: bool = False,
 ) -> dict[str, Any]:
     """Assemble a clean programmatic .drawio with one layer per panel and embedded vector panels.
 
@@ -184,6 +185,9 @@ def assemble_drawio(
         "math": "0",
         "shadow": "0",
     })
+    # Figures exported through diagrams.net use the entire image box.
+    if fill_boxes:
+        model.set("data-panel-fit", "stretch")
     root = ET.SubElement(model, "root")
     ET.SubElement(root, "mxCell", {"id": "0"})
     ET.SubElement(root, "mxCell", {"id": "1", "parent": "0", "value": "Background"})
@@ -245,10 +249,15 @@ def assemble_drawio(
     ET.ElementTree(mxfile).write(out_drawio, encoding="utf-8", xml_declaration=True)
 
     if panels:
-        paper_pdf(panels, page_w, page_h, out_drawio.with_suffix(".pdf"))
+        paper_pdf(panels, page_w, page_h, out_drawio.with_suffix(".pdf"), fill_boxes)
 
+    if fill_boxes and out_preview_png is not None:
+        import pymupdf as pdf
+        out_preview_png.parent.mkdir(parents=True, exist_ok=True)
+        with pdf.open(out_drawio.with_suffix(".pdf")) as doc:
+            doc[0].get_pixmap(matrix=pdf.Matrix(preview_scale, preview_scale)).save(out_preview_png)
     # Render composite preview PNG for visual QA
-    if out_preview_png is not None:
+    elif out_preview_png is not None:
         out_preview_png.parent.mkdir(parents=True, exist_ok=True)
         cw = int(round(page_w * preview_scale))
         ch = int(round(page_h * preview_scale))
@@ -278,7 +287,7 @@ def assemble_drawio(
     return {"drawio": str(out_drawio), "preview_png": str(out_preview_png) if out_preview_png else None, "panels": summary_panels}
 
 
-def paper_pdf(panels, width, height, path):
+def paper_pdf(panels, width, height, path, fill_boxes=False):
     """Use the draw.io geometry and the vector panel from this run."""
     import pymupdf as pdf
 
@@ -292,8 +301,10 @@ def paper_pdf(panels, width, height, path):
                     raise ValueError(f"PDF has a raster image: {source}")
                 w, h = panel[0].rect.width, panel[0].rect.height
                 scale = min(p["w"] / w, p["h"] / h)
-                page.show_pdf_page(pdf.Rect(x, y, x+w*scale, y+h*scale), panel, 0)
+                box = (p["w"], p["h"]) if fill_boxes else (w*scale, h*scale)
+                page.show_pdf_page(pdf.Rect(x, y, x+box[0], y+box[1]), panel, 0,
+                                   keep_proportion=not fill_boxes)
             if p["letter"].strip():
-                page.insert_text((x+p.get("label_dx", -2), y+p.get("label_dy", -11)+9),
+                page.insert_text((x+p.get("label_dx", -2), y+p.get("label_dy", -11)+(14 if fill_boxes else 9)),
                                  p["letter"], fontname="hebo", fontsize=10)
         doc.save(path, garbage=4, deflate=True, no_new_id=True)

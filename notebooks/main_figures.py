@@ -14,7 +14,8 @@ ET.register_namespace("xlink", XLINK)
 class Preview:
     """Jupyter displays a self-contained SVG without requiring a drawing application."""
 
-    def __init__(self, items, page=None):
+    def __init__(self, items, page=None, fill_boxes=False):
+        self.fill_boxes = fill_boxes
         self.items = items
         self.page = page
 
@@ -34,10 +35,10 @@ class Preview:
                 offset += h + 8
             if kind == "image":
                 img = ET.SubElement(root, "image", x=str(x), y=str(y), width=str(w),
-                                    height=str(h), preserveAspectRatio="xMinYMin meet")
+                                    height=str(h), preserveAspectRatio="none" if self.fill_boxes else "xMinYMin meet")
                 img.set(f"{{{XLINK}}}href", value)
             else:
-                label = ET.SubElement(root, "text", x=str(x), y=str(y + 9),
+                label = ET.SubElement(root, "text", x=str(x), y=str(y + (14 if self.fill_boxes else 9)),
                                       style="font:bold 10px Arial,sans-serif;fill:black")
                 label.text = value
         return ET.tostring(root, encoding="unicode")
@@ -68,6 +69,7 @@ class Figure:
         if model is None:
             raise ValueError(f"Expected an uncompressed figure in {source}")
         self.page = tuple(float(model.attrib[k]) for k in ("pageWidth", "pageHeight"))
+        self.fill_boxes = model.get("data-panel-fit") == "stretch"
         self.items, self.panels = [], {}
         for cell in model.findall("root/mxCell"):
             name = re.fullmatch(r"panel_([a-z ])_(img|label)", cell.attrib["id"])
@@ -92,7 +94,7 @@ class Figure:
     def preview(self, *keys):
         """Show the page, or stack the requested panels at their original aspect ratios."""
         if not keys:
-            return self.print_page or Preview(self.items, self.page)
+            return self.print_page or Preview(self.items, self.page, self.fill_boxes)
         return Preview([self.panels[k] for k in keys])
 
     def extract(self, key):
