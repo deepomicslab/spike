@@ -29,6 +29,10 @@ def check(path, number, letters, rebuilt):
     if rebuilt:
         output = ROOT/'outputs/main_figures'
         other = Figure(output/'drawio'/path.name)
+        if number in (3, 4) and not (fig.fill_boxes and other.fill_boxes):
+            raise ValueError(f'Missing manuscript panel sizing in {path}')
+        if number == 4 and (fig.page != (706, 578) or other.page != fig.page or fig.items != other.items):
+            raise ValueError(f'Figure 4 geometry or panel changed in {path}')
         if number in (2, 3):
             from manuscript_layout import PANELS, PAGES
             if fig.page != PAGES[number][:2] or fig.page != other.page:
@@ -53,7 +57,7 @@ if __name__ == '__main__':
     ap.add_argument('--rebuilt', action='store_true')
     args = ap.parse_args()
     total = 0
-    for n, keys in enumerate(['abcde','abcde','abcdefgh','abcdefghij','abcdef','abcdefghi'], 1):
+    for n, keys in enumerate(['abcde','abcde','abcdefgh','abcdefghijk','abcdef','abcdefghi'], 1):
         source, = (ROOT/'notebooks/drawio').glob(f'Figure{n}_*.drawio')
         total += check(source, n, keys, args.rebuilt)
     print(total, 'self-contained SVGs including the manuscript overview and shared legend.')
