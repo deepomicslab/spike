@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Spike — signaling across a spatial neighborhood</title>
+  <path fill="#173F63" d="M55 5Q64 0 73 5L110 26Q119 31 119 42V86Q119 97 110 102L73 123Q64 128 55 123L18 102Q9 97 9 86V42Q9 31 18 26Z"/>
+  <g stroke="#7EDAD0" stroke-width="2.5" opacity=".42" fill="none">
+    <path d="M27 64 45 32 64 64 83 32 101 64 83 96 64 64 45 96ZM27 64H101"/>
+  </g>
+  <g fill="#68CDC6">
+    <circle cx="27" cy="64" r="5"/><circle cx="101" cy="64" r="5"/>
+  </g>
+  <path d="M83 32H48C27 32 27 59 48 61L80 67C101 69 101 96 80 96H45" fill="none" stroke="#F6FCFF" stroke-linecap="round" stroke-width="10"/>
+  <g stroke="#174460" stroke-width="4">
+    <circle cx="83" cy="32" r="9" fill="#72E0CE"/>
+    <circle cx="45" cy="96" r="9" fill="#72E0CE"/>
+    <circle cx="64" cy="64" r="11" fill="#FFAD79"/>
+  </g>
+</svg>

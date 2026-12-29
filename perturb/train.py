@@ -5,14 +5,10 @@ import argparse
 import csv
 import io
 from pathlib import Path
-import sys
 import zipfile
 
 import numpy as np
 import torch
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 
 from perturb.models import fit_stage1, fit_stage2
 from perturb.spatial import (
@@ -66,6 +62,8 @@ def read_archive(path):
 
 def fit_predict(data, genes, pairs, seed=42, steps=200):
     """Refit the training groups, contrasts and both model stages on the supplied split."""
+    if steps <= 0 or steps % 10:
+        raise ValueError("steps must be a positive multiple of 10")
     x, flux = {}, {}
     for key in (*FIT_KEYS, PREDICT_KEY):
         matrix, xy = data[key]
@@ -96,25 +94,32 @@ def fit_predict(data, genes, pairs, seed=42, steps=200):
     return prediction.numpy()
 
 
+def train_archive(archive, save, *, seed=42, steps=200):
+    """Train on one processed section pair and save predictions in test-source order."""
+    output = Path(save).expanduser()
+    if output.suffix != ".npz":
+        raise ValueError("Use a .npz path for the predictions")
+    if output.exists():
+        raise FileExistsError(f"Choose a new output path to preserve {output}")
+    data, genes, pairs, ids = read_archive(Path(archive).expanduser())
+    prediction = fit_predict(data, genes, pairs, seed, steps)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("xb") as stream:
+        np.savez_compressed(stream, prediction=prediction, ids=ids, genes=genes)
+    print(f"Saved {len(ids)} spots × {len(genes)} genes to {output.resolve()}")
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path, help="Local processed Visium ZIP")
+    parser.add_argument("archive", type=Path, help="Processed Visium ZIP")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int, default=200, help="Updates per stage, in multiples of 10")
-    parser.add_argument("--save", type=Path, help="Optional new local NPZ file for predictions")
+    parser.add_argument("--save", type=Path, default=Path("outputs/predictions.npz"),
+                        help="New NPZ file for predicted expression, spot IDs and genes")
     args = parser.parse_args()
-    if args.steps <= 0 or args.steps % 10:
-        parser.error("--steps must be a positive multiple of 10")
-    if args.save and (args.save.suffix != ".npz" or args.save.exists()):
-        parser.error("--save must point to a new .npz file")
     torch.set_num_threads(1)
-    data, genes, pairs, ids = read_archive(args.archive)
-    prediction = fit_predict(data, genes, pairs, args.seed, args.steps)
-    print(f"Predicted {len(ids)} source spots across {len(genes)} genes")
-    if args.save:
-        args.save.parent.mkdir(parents=True, exist_ok=True)
-        with args.save.open("xb") as stream:
-            np.savez_compressed(stream, prediction=prediction, ids=ids, genes=genes)
+    train_archive(args.archive, args.save, seed=args.seed, steps=args.steps)
 
 
 if __name__ == "__main__":
