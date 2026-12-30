@@ -1,0 +1,36 @@
+figure_label,full_name,methods
+Actin cytoskeleton regulation,Regulation of actin cytoskeleton,Spike
+Adherens junction,Adherens junction,"SpatialDM, stLearn"
+Adipocyte lipolysis regulation,Regulation of lipolysis in adipocytes,"Spike, SpatialDM, stLearn"
+Adipocytokine signaling pathway,Adipocytokine signaling pathway,stLearn
+Aldosterone synthesis/secretion,Aldosterone synthesis and secretion,SpatialDM
+Alzheimer disease,Alzheimer disease,Spike
+Antigen processing/presentation,Antigen processing and presentation,stLearn
+Axon guidance,Axon guidance,"COMMOT, stLearn"
+Calcium signaling pathway,Calcium signaling pathway,SpatialDM
+cAMP signaling pathway,cAMP signaling pathway,"Spike, SpatialDM, stLearn"
+Cell adhesion molecules,Cell adhesion molecules (CAMs),"Spike, SpatialDM, COMMOT, stLearn"
+cGMP-PKG signaling pathway,cGMP-PKG signaling pathway,SpatialDM
+Cholesterol metabolism,Cholesterol metabolism,"COMMOT, stLearn"
+Complement/coagulation cascades,Complement and coagulation cascades,Spike
+ECM-receptor interaction,ECM-receptor interaction,"Spike, COMMOT, stLearn"
+Focal adhesion,Focal adhesion,Spike
+Gastric acid secretion,Gastric acid secretion,"Spike, SpatialDM"
+Insulin secretion,Insulin secretion,stLearn
+Leukocyte transendothelial migration,Leukocyte transendothelial migration,"SpatialDM, COMMOT"
+Lysosome,Lysosome,COMMOT
+MAPK signaling pathway,MAPK signaling pathway,Spike
+Neuroactive ligand-receptor interaction,Neuroactive ligand-receptor interaction,"Spike, SpatialDM, stLearn"
+Neurotrophin signaling pathway,Neurotrophin signaling pathway,COMMOT
+Oxytocin signaling pathway,Oxytocin signaling pathway,SpatialDM
+p53 signaling pathway,p53 signaling pathway,stLearn
+Parkinson disease,Parkinson disease,COMMOT
+Phenylalanine metabolism,Phenylalanine metabolism,stLearn
+PI3K-Akt signaling pathway,PI3K-Akt signaling pathway,Spike
+Rap1 signaling pathway,Rap1 signaling pathway,Spike
+Ras signaling pathway,Ras signaling pathway,Spike
+Renin secretion,Renin secretion,"Spike, SpatialDM, stLearn"
+Thermogenesis,Thermogenesis,SpatialDM
+Tight junction,Tight junction,"SpatialDM, COMMOT"
+Tyrosine metabolism,Tyrosine metabolism,stLearn
+VSM contraction,Vascular smooth muscle contraction,SpatialDM

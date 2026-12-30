@@ -1,0 +1,25 @@
+sender_type,receiver_type,n,percent_all_edges
+Astrocyte,Astrocyte,78,33.333333333333336
+Astrocyte,Cajal-Retzius Cell,2,0.8547008547008547
+Astrocyte,Neuron,2,0.8547008547008547
+Astrocyte,Oligodendrocyte,3,1.2820512820512822
+Cajal-Retzius Cell,Astrocyte,2,0.8547008547008547
+Cajal-Retzius Cell,Cajal-Retzius Cell,10,4.273504273504273
+Cajal-Retzius Cell,Oligodendrocyte,3,1.2820512820512822
+Hypothalamic Ependymal Cell,Hypothalamic Ependymal Cell,6,2.5641025641025643
+Hypothalamic Ependymal Cell,Neuron,10,4.273504273504273
+Hypothalamic Ependymal Cell,Schwann Cell,2,0.8547008547008547
+Neuron,Astrocyte,2,0.8547008547008547
+Neuron,Hypothalamic Ependymal Cell,10,4.273504273504273
+Neuron,Neuron,26,11.11111111111111
+Neuron,Oligodendrocyte,12,5.128205128205129
+Neuron,Schwann Cell,4,1.7094017094017093
+Oligodendrocyte,Astrocyte,3,1.2820512820512822
+Oligodendrocyte,Cajal-Retzius Cell,3,1.2820512820512822
+Oligodendrocyte,Neuron,12,5.128205128205129
+Oligodendrocyte,Oligodendrocyte,32,13.675213675213675
+Oligodendrocyte,Schwann Cell,2,0.8547008547008547
+Schwann Cell,Hypothalamic Ependymal Cell,2,0.8547008547008547
+Schwann Cell,Neuron,4,1.7094017094017093
+Schwann Cell,Oligodendrocyte,2,0.8547008547008547
+Schwann Cell,Schwann Cell,2,0.8547008547008547

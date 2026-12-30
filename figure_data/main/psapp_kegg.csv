@@ -1,0 +1,297 @@
+Term,p,overlap,set_size,n_query,fdr,method,condition
+Cell adhesion molecules (CAMs),3.917673071530887e-32,16,159,24,1.1870549406738588e-29,spatialDM,source
+Neuroactive ligand-receptor interaction,1.0642600473318191e-10,8,348,24,1.612353971707706e-08,spatialDM,source
+Leukocyte transendothelial migration,2.0241220612424504e-08,5,114,24,2.0443632818548747e-06,spatialDM,source
+Tight junction,1.3284949372895294e-07,5,166,24,1.0063349149968186e-05,spatialDM,source
+cAMP signaling pathway,1.669053981338092e-05,4,210,24,0.0010114467126908838,spatialDM,source
+Gastric acid secretion,2.2599148850480795e-05,3,74,24,0.0011412570169492802,spatialDM,source
+Regulation of lipolysis in adipocytes,0.0007677626036077855,2,55,24,0.03323315269902271,spatialDM,source
+Hepatitis C,0.006120293928734712,2,158,24,0.23180613255082722,spatialDM,source
+Calcium signaling pathway,0.008557152130803422,2,188,24,0.2880907884037152,spatialDM,source
+Prion diseases,0.024979936670980314,1,34,24,0.7568920811307035,spatialDM,source
+Adipocytokine signaling pathway,0.051484265366425454,1,71,24,1.0,spatialDM,source
+Adherens junction,0.052190926371926315,1,72,24,1.0,spatialDM,source
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),0.052190926371926315,1,72,24,1.0,spatialDM,source
+Insulin secretion,0.06203135874809152,1,86,24,1.0,spatialDM,source
+Pancreatic secretion,0.07384885983494481,1,103,24,1.0,spatialDM,source
+Axon guidance,0.1256116183128639,1,180,24,1.0,spatialDM,source
+Alcoholism,0.13472017196568786,1,194,24,1.0,spatialDM,source
+Cell adhesion molecules (CAMs),2.403120487888988e-35,17,159,23,7.281455078303633e-33,spatialDM,target
+Leukocyte transendothelial migration,1.2396049892320764e-06,4,114,23,0.00018780015586865957,spatialDM,target
+cAMP signaling pathway,1.3979894745535986e-05,4,210,23,0.0014119693692991346,spatialDM,target
+Gastric acid secretion,1.980687107440422e-05,3,74,23,0.0015003704838861198,spatialDM,target
+Neuroactive ligand-receptor interaction,9.991653167733472e-05,4,348,23,0.006054941819646485,spatialDM,target
+Tight junction,0.0002191841922442994,3,166,23,0.01106880170833712,spatialDM,target
+Regulation of lipolysis in adipocytes,0.0007045516604759921,2,55,23,0.030497021874889372,spatialDM,target
+Adherens junction,0.0012037904927161046,2,72,23,0.04278966015390324,spatialDM,target
+Renin secretion,0.0012709800045713833,2,74,23,0.04278966015390324,spatialDM,target
+Aldosterone synthesis and secretion,0.002394667609706509,2,102,23,0.07255842857410721,spatialDM,target
+Vascular smooth muscle contraction,0.00432680041076069,2,138,23,0.11918368404186264,spatialDM,target
+Oxytocin signaling pathway,0.005287974453964884,2,153,23,0.13352135496261333,spatialDM,target
+cGMP-PKG signaling pathway,0.006484906062054758,2,170,23,0.1511481951386609,spatialDM,target
+Thermogenesis,0.010095385381670326,2,214,23,0.21849298361757918,spatialDM,target
+Prion diseases,0.023951306841230206,1,34,23,0.4616867779857504,spatialDM,target
+African trypanosomiasis,0.025342982316625396,1,36,23,0.4616867779857504,spatialDM,target
+Thyroid cancer,0.026038108100578952,1,37,23,0.4616867779857504,spatialDM,target
+Bladder cancer,0.027426937306084184,1,39,23,0.4616867779857504,spatialDM,target
+Endometrial cancer,0.04052667807231944,1,58,23,0.6462938661006732,spatialDM,target
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),0.05007094335542363,1,72,23,0.7082896871739156,spatialDM,target
+Melanoma,0.05007094335542363,1,72,23,0.7082896871739156,spatialDM,target
+Bacterial invasion of epithelial cells,0.051426973986224894,1,74,23,0.7082896871739156,spatialDM,target
+Insulin secretion,0.059524356536888604,1,86,23,0.7841686969859673,spatialDM,target
+HIF-1 signaling pathway,0.07088254970599175,1,103,23,0.8590965024366201,spatialDM,target
+Pancreatic secretion,0.07088254970599175,1,103,23,0.8590965024366201,spatialDM,target
+Purine metabolism,0.09190770149787073,1,135,23,1.0,spatialDM,target
+Apelin signaling pathway,0.09255734762121594,1,136,23,1.0,spatialDM,target
+Gastric cancer,0.10096239763340198,1,149,23,1.0,spatialDM,target
+Hepatitis C,0.1067376009229117,1,158,23,1.0,spatialDM,target
+Hippo signaling pathway,0.1067376009229117,1,158,23,1.0,spatialDM,target
+Axon guidance,0.12070575494076471,1,180,23,1.0,spatialDM,target
+Calcium signaling pathway,0.1257330903089701,1,188,23,1.0,spatialDM,target
+Rap1 signaling pathway,0.13879937217042834,1,209,23,1.0,spatialDM,target
+Pathways in cancer,0.3177016458670638,1,532,23,1.0,spatialDM,target
+Cell adhesion molecules (CAMs),1.9751379665982923e-33,17,159,27,5.984668038792826e-31,COMMOT,source
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),0.001660479354177251,2,72,27,0.22202236317878452,COMMOT,source
+ECM-receptor interaction,0.002198241219591926,2,83,27,0.22202236317878452,COMMOT,source
+Lysosome,0.004823409432069252,2,124,27,0.36537326447924584,COMMOT,source
+Prion diseases,0.02805951717867942,1,34,27,1.0,COMMOT,source
+Cholesterol metabolism,0.039391699263038614,1,48,27,1.0,COMMOT,source
+Viral myocarditis,0.06167557714132217,1,76,27,1.0,COMMOT,source
+Hypertrophic cardiomyopathy (HCM),0.06873192507897265,1,85,27,1.0,COMMOT,source
+Dilated cardiomyopathy (DCM),0.0718516516177675,1,89,27,1.0,COMMOT,source
+Leukocyte transendothelial migration,0.09112313734381995,1,114,27,1.0,COMMOT,source
+Neurotrophin signaling pathway,0.09644972870018764,1,121,27,1.0,COMMOT,source
+Parkinson disease,0.10099144094619374,1,127,27,1.0,COMMOT,source
+Hepatitis C,0.12410893695627127,1,158,27,1.0,COMMOT,source
+Tight junction,0.12998117516643867,1,166,27,1.0,COMMOT,source
+Axon guidance,0.1401664874194781,1,180,27,1.0,COMMOT,source
+Cell adhesion molecules (CAMs),1.9751379665982923e-33,17,159,27,5.984668038792826e-31,COMMOT,target
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),0.001660479354177251,2,72,27,0.22202236317878452,COMMOT,target
+ECM-receptor interaction,0.002198241219591926,2,83,27,0.22202236317878452,COMMOT,target
+Lysosome,0.004823409432069252,2,124,27,0.36537326447924584,COMMOT,target
+Prion diseases,0.02805951717867942,1,34,27,1.0,COMMOT,target
+Cholesterol metabolism,0.039391699263038614,1,48,27,1.0,COMMOT,target
+Viral myocarditis,0.06167557714132217,1,76,27,1.0,COMMOT,target
+Hypertrophic cardiomyopathy (HCM),0.06873192507897265,1,85,27,1.0,COMMOT,target
+Dilated cardiomyopathy (DCM),0.0718516516177675,1,89,27,1.0,COMMOT,target
+Leukocyte transendothelial migration,0.09112313734381995,1,114,27,1.0,COMMOT,target
+Neurotrophin signaling pathway,0.09644972870018764,1,121,27,1.0,COMMOT,target
+Parkinson disease,0.10099144094619374,1,127,27,1.0,COMMOT,target
+Hepatitis C,0.12410893695627127,1,158,27,1.0,COMMOT,target
+Tight junction,0.12998117516643867,1,166,27,1.0,COMMOT,target
+Axon guidance,0.1401664874194781,1,180,27,1.0,COMMOT,target
+Cell adhesion molecules (CAMs),4.1978308412131154e-13,8,159,26,1.271942744887574e-10,stLearn,source
+Adherens junction,3.037291886031693e-09,5,72,26,4.601497207338015e-07,stLearn,source
+Neuroactive ligand-receptor interaction,2.8833633956297596e-07,6,348,26,2.9121970295860573e-05,stLearn,source
+cAMP signaling pathway,2.3244142328559155e-05,4,210,26,0.001760743781388356,stLearn,source
+Regulation of lipolysis in adipocytes,0.0009020954638085599,2,55,26,0.05466698510679873,stLearn,source
+Axon guidance,0.009200930368912506,2,180,26,0.46464698363008156,stLearn,source
+Adipocytokine signaling pathway,0.055654722118121745,1,71,26,1.0,stLearn,source
+p53 signaling pathway,0.055654722118121745,1,71,26,1.0,stLearn,source
+Renin secretion,0.057939498312938195,1,74,26,1.0,stLearn,source
+Viral myocarditis,0.059459728521328456,1,76,26,1.0,stLearn,source
+Gap junction,0.067025564320577,1,86,26,1.0,stLearn,source
+Insulin secretion,0.067025564320577,1,86,26,1.0,stLearn,source
+Circadian entrainment,0.07602733550413784,1,98,26,1.0,stLearn,source
+Inflammatory mediator regulation of TRP channels,0.09670786181650609,1,126,26,1.0,stLearn,source
+Serotonergic synapse,0.10035366966044428,1,131,26,1.0,stLearn,source
+Calcium signaling pathway,0.14092848636507396,1,188,26,1.0,stLearn,source
+Alcoholism,0.14509568114105928,1,194,26,1.0,stLearn,source
+Herpes simplex virus 1 infection,0.28340493399644673,1,411,26,1.0,stLearn,source
+Cell adhesion molecules (CAMs),2.7447741071886998e-11,7,159,25,8.31666554478176e-09,stLearn,target
+Adherens junction,2.4574458612983363e-09,5,72,25,3.7230304798669794e-07,stLearn,target
+Axon guidance,0.008524181194100477,2,180,25,0.8536231200387195,stLearn,target
+cAMP signaling pathway,0.011448468026020422,2,210,25,0.8536231200387195,stLearn,target
+Human cytomegalovirus infection,0.015338298231820738,2,245,25,0.8536231200387195,stLearn,target
+Phenylalanine metabolism,0.016903428119578606,1,22,25,0.8536231200387195,stLearn,target
+Neuroactive ligand-receptor interaction,0.029519905592554373,2,348,25,0.9938623524048742,stLearn,target
+Tyrosine metabolism,0.029776947255999477,1,39,25,0.9938623524048742,stLearn,target
+Malaria,0.03577892685641287,1,47,25,0.9938623524048742,stLearn,target
+Cholesterol metabolism,0.03652666328015472,1,48,25,0.9938623524048742,stLearn,target
+Herpes simplex virus 1 infection,0.039996419098309144,2,411,25,0.9938623524048742,stLearn,target
+p53 signaling pathway,0.05357175853647545,1,71,25,0.9938623524048742,stLearn,target
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),0.05430624373038456,1,72,25,0.9938623524048742,stLearn,target
+Renin secretion,0.055773572844571684,1,74,25,0.9938623524048742,stLearn,target
+Viral myocarditis,0.05723871619742902,1,76,25,0.9938623524048742,stLearn,target
+Antigen processing and presentation,0.060162458096815155,1,80,25,0.9938623524048742,stLearn,target
+ECM-receptor interaction,0.062349550075457984,1,83,25,0.9938623524048742,stLearn,target
+Hypertrophic cardiomyopathy (HCM),0.06380489605680376,1,85,25,0.9938623524048742,stLearn,target
+Insulin secretion,0.06453175560955471,1,86,25,0.9938623524048742,stLearn,target
+Dilated cardiomyopathy (DCM),0.06670908516258008,1,89,25,0.9938623524048742,stLearn,target
+Small cell lung cancer,0.06888154917657544,1,92,25,0.9938623524048742,stLearn,target
+Circadian entrainment,0.0732119222487248,1,98,25,1.0,stLearn,target
+TNF signaling pathway,0.08181473900514664,1,110,25,1.0,stLearn,target
+Thyroid hormone signaling pathway,0.08537657432172358,1,115,25,1.0,stLearn,target
+Lysosome,0.09175447817125505,1,124,25,1.0,stLearn,target
+Fluid shear stress and atherosclerosis,0.10438243694202154,1,142,25,1.0,stLearn,target
+Alzheimer disease,0.12027303204261132,1,165,25,1.0,stLearn,target
+Phagosome,0.1216419584009641,1,167,25,1.0,stLearn,target
+Tuberculosis,0.1270972422842624,1,175,25,1.0,stLearn,target
+Chemokine signaling pathway,0.13723835552537267,1,190,25,1.0,stLearn,target
+Focal adhesion,0.1426006036153387,1,198,25,1.0,stLearn,target
+Proteoglycans in cancer,0.14326863069514106,1,199,25,1.0,stLearn,target
+Regulation of actin cytoskeleton,0.15454893193971767,1,216,25,1.0,stLearn,target
+Cytokine-cytokine receptor interaction,0.1995129614769517,1,286,25,1.0,stLearn,target
+Human papillomavirus infection,0.23741335895341845,1,348,25,1.0,stLearn,target
+PI3K-Akt signaling pathway,0.24039360636998952,1,353,25,1.0,stLearn,target
+Pathways in cancer,0.3400186421429294,1,532,25,1.0,stLearn,target
+PI3K-Akt signaling pathway,4.847554161058571e-10,8,353,28,1.468808910800747e-07,spike,source
+ECM-receptor interaction,9.323151147670161e-09,5,83,28,1.4124573988720294e-06,spike,source
+Cell adhesion molecules (CAMs),2.439235710539556e-07,5,159,28,2.4636280676449516e-05,spike,source
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),4.4696005125820926e-07,4,72,28,3.385722388280935e-05,spike,source
+Focal adhesion,7.227554593891675e-07,5,198,28,4.379898083898355e-05,spike,source
+Hypertrophic cardiomyopathy (HCM),8.7289433414699e-07,4,85,28,4.4081163874423e-05,spike,source
+Dilated cardiomyopathy (DCM),1.0500942752009024e-06,4,89,28,4.545408076941049e-05,spike,source
+Pathways in cancer,5.387865470457198e-06,6,532,28,0.00020406540469356638,spike,source
+Human papillomavirus infection,1.1332960419342223e-05,5,348,28,0.00034338870070606937,spike,source
+Neuroactive ligand-receptor interaction,1.1332960419342223e-05,5,348,28,0.00034338870070606937,spike,source
+Proteoglycans in cancer,2.5536040381427325e-05,4,199,28,0.0007034018395974982,spike,source
+cAMP signaling pathway,3.1511547476983985e-05,4,210,28,0.0007864619666537149,spike,source
+Regulation of actin cytoskeleton,3.517269058665323e-05,4,216,28,0.0007864619666537149,spike,source
+Renin secretion,3.6338176677069334e-05,3,74,28,0.0007864619666537149,spike,source
+Alzheimer disease,0.0003909029481293378,3,165,28,0.007896239552212622,spike,source
+Alcoholism,0.0006264919686282026,3,194,28,0.011864191655896587,spike,source
+Rap1 signaling pathway,0.0007774303955896372,3,209,28,0.013856553521391769,spike,source
+Ras signaling pathway,0.0010249390802245135,3,230,28,0.016695577630934932,spike,source
+Regulation of lipolysis in adipocytes,0.0010469174092005403,2,55,28,0.016695577630934932,spike,source
+Gastric acid secretion,0.0018849121614120717,2,74,28,0.028492605654079715,spike,source
+Pertussis,0.001986764576810874,2,76,28,0.028492605654079715,spike,source
+MAPK signaling pathway,0.0020687700474909363,3,294,28,0.028492605654079715,spike,source
+Complement and coagulation cascades,0.0026514561734883213,2,88,28,0.034930053068128755,spike,source
+Small cell lung cancer,0.002893226334083076,2,92,28,0.036526982467798834,spike,source
+Aldosterone synthesis and secretion,0.0035412136253509014,2,102,28,0.04291950913925292,spike,source
+Toxoplasmosis,0.0038882959722162445,2,107,28,0.04531360306082777,spike,source
+Neurotrophin signaling pathway,0.004940684855668879,2,121,28,0.055195806496849124,spike,source
+Platelet activation,0.005100602580566916,2,123,28,0.055195806496849124,spike,source
+Vascular smooth muscle contraction,0.006374962149995379,2,138,28,0.06660736315339999,spike,source
+Adrenergic signaling in cardiomyocytes,0.007014325767412287,2,145,28,0.0708446902508641,spike,source
+Phospholipase D signaling pathway,0.0072969149245461174,2,148,28,0.07132145877862818,spike,source
+Phagosome,0.009204158056604041,2,167,28,0.08715187159846952,spike,source
+cGMP-PKG signaling pathway,0.00952358885926596,2,170,28,0.08744386134416927,spike,source
+Tuberculosis,0.010066883225114235,2,175,28,0.08971369462381215,spike,source
+Phototransduction,0.023163558354728126,1,27,28,0.20053023375664633,spike,source
+Prion diseases,0.029083944496427726,1,34,28,0.23817392384912436,spike,source
+Renin-angiotensin system,0.029083944496427726,1,34,28,0.23817392384912436,spike,source
+Leishmaniasis,0.05488946172164671,1,65,28,0.4282255342300414,spike,source
+Long-term potentiation,0.055710786832503155,1,66,28,0.4282255342300414,spike,source
+Amphetamine addiction,0.056531423660731536,1,67,28,0.4282255342300414,spike,source
+Cortisol synthesis and secretion,0.05817063469065574,1,69,28,0.42989517832362656,spike,source
+Adipocytokine signaling pathway,0.05980709924981439,1,71,28,0.4314655017308038,spike,source
+Bacterial invasion of epithelial cells,0.06225665614791238,1,74,28,0.43433539596644294,spike,source
+Glioma,0.06307180667499501,1,75,28,0.43433539596644294,spike,source
+Salivary secretion,0.06551316066748585,1,78,28,0.44112194849440467,spike,source
+Antigen processing and presentation,0.06713732084894602,1,80,28,0.4422306134180575,spike,source
+Gap junction,0.0719934858673437,1,86,28,0.4641282174001094,spike,source
+GnRH signaling pathway,0.0752173767942924,1,90,28,0.47009312504516654,spike,source
+Morphine addiction,0.07602166048585202,1,91,28,0.47009312504516654,spike,source
+Circadian entrainment,0.08163279010248298,1,98,28,0.4714875730720063,spike,source
+Phosphatidylinositol signaling system,0.08163279010248298,1,98,28,0.4714875730720063,spike,source
+Melanogenesis,0.08322992536549659,1,100,28,0.4714875730720063,spike,source
+AGE-RAGE signaling pathway in diabetic complications,0.08402748827025855,1,101,28,0.4714875730720063,spike,source
+Glucagon signaling pathway,0.08402748827025855,1,101,28,0.4714875730720063,spike,source
+Amoebiasis,0.08562060733114231,1,103,28,0.47169170947883854,spike,source
+Insulin resistance,0.0895917241458861,1,108,28,0.48475522171791946,spike,source
+C-type lectin receptor signaling pathway,0.09196640606831397,1,111,28,0.4885148785678717,spike,source
+Leukocyte transendothelial migration,0.09433511460040143,1,114,28,0.4885148785678717,spike,source
+Oocyte meiosis,0.09512335919308393,1,115,28,0.4885148785678717,spike,source
+Sphingolipid signaling pathway,0.10062257738550189,1,122,28,0.5081440157967845,spike,source
+Inflammatory mediator regulation of TRP channels,0.10375050373205544,1,126,28,0.509634931974948,spike,source
+Ribosome,0.10608956169830035,1,129,28,0.509634931974948,spike,source
+Dopaminergic synapse,0.10764566219932896,1,131,28,0.509634931974948,spike,source
+Serotonergic synapse,0.10764566219932896,1,131,28,0.509634931974948,spike,source
+Estrogen signaling pathway,0.10997491631025262,1,134,28,0.5100835238362526,spike,source
+Apelin signaling pathway,0.11152449411335336,1,136,28,0.5100835238362526,spike,source
+Insulin signaling pathway,0.11307147021614744,1,138,28,0.5100835238362526,spike,source
+Fluid shear stress and atherosclerosis,0.11615763414092879,1,142,28,0.5100835238362526,spike,source
+Measles,0.11615763414092879,1,142,28,0.5100835238362526,spike,source
+Oxytocin signaling pathway,0.12459128532886536,1,153,28,0.5393022779235171,spike,source
+Cushing syndrome,0.12915869598039478,1,159,28,0.551198378620558,spike,source
+Tight junction,0.13445830099328376,1,166,28,0.5658453500134024,spike,source
+Hepatocellular carcinoma,0.1374726693257741,1,170,28,0.5706057370645145,spike,source
+Cellular senescence,0.14047691337213428,1,174,28,0.5751960101588741,spike,source
+Axon guidance,0.14496436801543863,1,180,28,0.585656046782372,spike,source
+Calcium signaling pathway,0.15091251067432415,1,188,28,0.6016643517673713,spike,source
+Kaposi sarcoma-associated herpesvirus infection,0.16342011804683038,1,205,28,0.6430687762102546,spike,source
+Human immunodeficiency virus 1 infection,0.18005969429696791,1,228,28,0.6994626586151446,spike,source
+Human cytomegalovirus infection,0.19215291437430232,1,245,28,0.7369915576634634,spike,source
+Herpes simplex virus 1 infection,0.30154863901819107,1,411,28,1.0,spike,source
+Olfactory transduction,0.6236878070055086,1,1107,28,1.0,spike,source
+PI3K-Akt signaling pathway,1.7358033747802206e-10,8,353,25,5.259484225584068e-08,spike,target
+Cell adhesion molecules (CAMs),2.127018939144557e-09,6,159,25,3.2224336928040036e-07,spike,target
+ECM-receptor interaction,5.070628937751897e-09,5,83,25,5.121335227129416e-07,spike,target
+Focal adhesion,3.966044935014175e-07,5,198,25,3.0042790382732375e-05,spike,target
+Human papillomavirus infection,6.291425904589481e-06,5,348,25,0.00038126040981812254,spike,target
+Proteoglycans in cancer,1.6006883396265995e-05,4,199,25,0.0008083476115114327,spike,target
+Regulation of actin cytoskeleton,2.2075246908261253e-05,4,216,25,0.000894317968215226,spike,target
+Arrhythmogenic right ventricular cardiomyopathy (ARVC),2.3612355596441612e-05,3,72,25,0.000894317968215226,spike,target
+Ras signaling pathway,2.8221257167404586e-05,4,230,25,0.0009501156579692876,spike,target
+Hypertrophic cardiomyopathy (HCM),3.8845647788431056e-05,3,85,25,0.001177023127989461,spike,target
+Dilated cardiomyopathy (DCM),4.4572867313995376e-05,3,89,25,0.0012177203500337516,spike,target
+Pathways in cancer,4.822654851618818e-05,5,532,25,0.0012177203500337516,spike,target
+MAPK signaling pathway,7.329269254523764e-05,4,294,25,0.0017082835262466928,spike,target
+Alzheimer disease,0.0002775490849710489,3,165,25,0.006006955196159129,spike,target
+Alcoholism,0.00044571467928011815,3,194,25,0.009003436521458387,spike,target
+Rap1 signaling pathway,0.0005536722069765209,3,209,25,0.010006306574993587,spike,target
+cAMP signaling pathway,0.0005614099398511253,3,210,25,0.010006306574993587,spike,target
+Gastric acid secretion,0.0015026283565006992,2,74,25,0.02526092966088902,spike,target
+Pertussis,0.0015840186916069021,2,76,25,0.02526092966088902,spike,target
+Small cell lung cancer,0.002308996815797176,2,92,25,0.03498130175932722,spike,target
+Toxoplasmosis,0.00310598902276618,2,107,25,0.0448149844713406,spike,target
+Leukocyte transendothelial migration,0.0035160499439357584,2,114,25,0.04842559695511522,spike,target
+Neurotrophin signaling pathway,0.003950028255650076,2,121,25,0.05148954843418715,spike,target
+Platelet activation,0.004078380073995021,2,123,25,0.05148954843418715,spike,target
+Tight junction,0.007294397459042577,2,166,25,0.08599756645275722,spike,target
+Phagosome,0.007379329134560026,2,167,25,0.08599756645275722,spike,target
+Tuberculosis,0.008074940813017845,2,175,25,0.09061878023497803,spike,target
+Phototransduction,0.02070668163389793,1,27,25,0.2240758762525383,spike,target
+Prion diseases,0.02600751430816411,1,34,25,0.27173368397840436,spike,target
+Neuroactive ligand-receptor interaction,0.029519905592554373,2,348,25,0.2981510464847992,spike,target
+Regulation of lipolysis in adipocytes,0.04174525344618592,1,55,25,0.4080261869094946,spike,target
+Central carbon metabolism in cancer,0.048415007101259976,1,64,25,0.4280361129112274,spike,target
+Leishmaniasis,0.04915333380814268,1,65,25,0.4280361129112274,spike,target
+Long-term potentiation,0.04989111055099793,1,66,25,0.4280361129112274,spike,target
+Amphetamine addiction,0.05062833772242552,1,67,25,0.4280361129112274,spike,target
+Adipocytokine signaling pathway,0.05357175853647545,1,71,25,0.4280361129112274,spike,target
+Thyroid hormone synthesis,0.05504018170284107,1,73,25,0.4280361129112274,spike,target
+Bacterial invasion of epithelial cells,0.055773572844571684,1,74,25,0.4280361129112274,spike,target
+Renin secretion,0.055773572844571684,1,74,25,0.4280361129112274,spike,target
+Glioma,0.056506417546036615,1,75,25,0.4280361129112274,spike,target
+Salivary secretion,0.05870167690943711,1,78,25,0.4338197098429133,spike,target
+Antigen processing and presentation,0.060162458096815155,1,80,25,0.43402916198416647,spike,target
+Complement and coagulation cascades,0.06598384977556855,1,88,25,0.45631676034218616,spike,target
+GnRH signaling pathway,0.06743377993431994,1,90,25,0.45631676034218616,spike,target
+Prostate cancer,0.07249153851761196,1,97,25,0.45631676034218616,spike,target
+Circadian entrainment,0.0732119222487248,1,98,25,0.45631676034218616,spike,target
+Phosphatidylinositol signaling system,0.0732119222487248,1,98,25,0.45631676034218616,spike,target
+Melanogenesis,0.07465107864829058,1,100,25,0.45631676034218616,spike,target
+Glucagon signaling pathway,0.07536985208417045,1,101,25,0.45631676034218616,spike,target
+Aldosterone synthesis and secretion,0.07608808952196235,1,102,25,0.45631676034218616,spike,target
+Amoebiasis,0.0768057913447244,1,103,25,0.45631676034218616,spike,target
+C-type lectin receptor signaling pathway,0.0825281696663703,1,111,25,0.48088529632519617,spike,target
+Oocyte meiosis,0.08537657432172358,1,115,25,0.48809626451853294,spike,target
+Inflammatory mediator regulation of TRP channels,0.09316598064979426,1,126,25,0.4941855998973832,spike,target
+Ribosome,0.09527928655982873,1,129,25,0.4941855998973832,spike,target
+Dopaminergic synapse,0.09668552968489315,1,131,25,0.4941855998973832,spike,target
+Serotonergic synapse,0.09668552968489315,1,131,25,0.4941855998973832,spike,target
+Estrogen signaling pathway,0.09879096066328465,1,134,25,0.4941855998973832,spike,target
+Apelin signaling pathway,0.10019196321796782,1,136,25,0.4941855998973832,spike,target
+Signaling pathways regulating pluripotency of stem cells,0.10089168018955484,1,137,25,0.4941855998973832,spike,target
+Insulin signaling pathway,0.1015908747893825,1,138,25,0.4941855998973832,spike,target
+Vascular smooth muscle contraction,0.1015908747893825,1,138,25,0.4941855998973832,spike,target
+Fluid shear stress and atherosclerosis,0.10438243694202154,1,142,25,0.4941855998973832,spike,target
+Measles,0.10438243694202154,1,142,25,0.4941855998973832,spike,target
+Adrenergic signaling in cardiomyocytes,0.10647064194068788,1,145,25,0.4963169924312066,spike,target
+Gastric cancer,0.10924764555773042,1,149,25,0.5015460091513988,spike,target
+Oxytocin signaling pathway,0.11201636270969714,1,153,25,0.506581461209526,spike,target
+Hepatitis C,0.1154656424061404,1,158,25,0.5145013183685374,spike,target
+Hepatocellular carcinoma,0.12369151432662001,1,170,25,0.5354075548709408,spike,target
+cGMP-PKG signaling pathway,0.12369151432662001,1,170,25,0.5354075548709408,spike,target
+Cellular senescence,0.12641711484728385,1,174,25,0.5394983915313664,spike,target
+Axon guidance,0.13049026152614568,1,180,25,0.549146517255863,spike,target
+Calcium signaling pathway,0.13589277158073357,1,188,25,0.5640480793008531,spike,target
+Kaposi sarcoma-associated herpesvirus infection,0.14726631247610933,1,205,25,0.6029958470305558,spike,target
+Human immunodeficiency virus 1 infection,0.16242550387893348,1,228,25,0.6561990356708912,spike,target
+Human cytomegalovirus infection,0.17346348958312496,1,245,25,0.6915715439958798,spike,target
+Endocytosis,0.1830868033800238,1,260,25,0.7204584600538599,spike,target
+Herpes simplex virus 1 infection,0.27415752992952275,1,411,25,1.0,spike,target
+Olfactory transduction,0.5821280792812895,1,1107,25,1.0,spike,target

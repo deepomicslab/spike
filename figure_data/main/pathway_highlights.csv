@@ -1,0 +1,55 @@
+method,Term,min_fdr,highlighted
+spike,Complement and coagulation cascades,0.034930053068128755,False
+spike,MAPK signaling pathway,0.025958132714143104,False
+spike,Gastric acid secretion,0.025958132714143104,False
+spike,Regulation of lipolysis in adipocytes,0.016695577630934932,False
+spike,Ras signaling pathway,0.01556707223218762,False
+spike,Rap1 signaling pathway,0.013856553521391769,False
+spike,Alzheimer disease,0.007892550010410395,True
+spike,cAMP signaling pathway,0.0007864619666537149,True
+spike,Renin secretion,0.0007864619666537149,False
+spike,Regulation of actin cytoskeleton,0.0007864619666537149,True
+spike,Neuroactive ligand-receptor interaction,0.00025993134244401084,False
+spike,Focal adhesion,2.9608757746286966e-05,False
+spike,Cell adhesion molecules (CAMs),1.662100696356256e-05,True
+spike,ECM-receptor interaction,1.4124573988720294e-06,True
+spike,PI3K-Akt signaling pathway,1.468808910800747e-07,True
+spatialDM,Calcium signaling pathway,0.2880907884037152,False
+spatialDM,Thermogenesis,0.21849298361757918,False
+spatialDM,cGMP-PKG signaling pathway,0.1511481951386609,False
+spatialDM,Oxytocin signaling pathway,0.13352135496261333,False
+spatialDM,Vascular smooth muscle contraction,0.11918368404186264,False
+spatialDM,Aldosterone synthesis and secretion,0.07255842857410721,False
+spatialDM,Renin secretion,0.04278966015390324,False
+spatialDM,Adherens junction,0.04278966015390324,False
+spatialDM,Regulation of lipolysis in adipocytes,0.030497021874889372,False
+spatialDM,Gastric acid secretion,0.0011412570169492802,False
+spatialDM,cAMP signaling pathway,0.0010114467126908838,True
+spatialDM,Tight junction,1.0063349149968186e-05,False
+spatialDM,Leukocyte transendothelial migration,2.0443632818548747e-06,False
+spatialDM,Neuroactive ligand-receptor interaction,1.612353971707706e-08,False
+spatialDM,Cell adhesion molecules (CAMs),7.281455078303633e-33,True
+COMMOT,Tight junction,1.0,False
+COMMOT,Parkinson disease,1.0,True
+COMMOT,Neurotrophin signaling pathway,1.0,False
+COMMOT,Leukocyte transendothelial migration,1.0,False
+COMMOT,Cholesterol metabolism,1.0,True
+COMMOT,Axon guidance,1.0,True
+COMMOT,Lysosome,0.36537326447924584,True
+COMMOT,ECM-receptor interaction,0.22202236317878452,True
+COMMOT,Cell adhesion molecules (CAMs),5.984668038792826e-31,True
+stLearn,Adipocytokine signaling pathway,1.0,False
+stLearn,p53 signaling pathway,0.9938623524048742,False
+stLearn,Tyrosine metabolism,0.9938623524048742,False
+stLearn,Renin secretion,0.9938623524048742,False
+stLearn,Insulin secretion,0.9938623524048742,False
+stLearn,ECM-receptor interaction,0.9938623524048742,True
+stLearn,Cholesterol metabolism,0.9938623524048742,True
+stLearn,Antigen processing and presentation,0.9938623524048742,True
+stLearn,Phenylalanine metabolism,0.8536231200387195,False
+stLearn,Axon guidance,0.46464698363008156,True
+stLearn,Regulation of lipolysis in adipocytes,0.05466698510679873,False
+stLearn,cAMP signaling pathway,0.001760743781388356,True
+stLearn,Neuroactive ligand-receptor interaction,2.9121970295860573e-05,False
+stLearn,Adherens junction,3.7230304798669794e-07,False
+stLearn,Cell adhesion molecules (CAMs),1.271942744887574e-10,True

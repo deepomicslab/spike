@@ -22,6 +22,27 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+## Redraw the figures
+
+Start JupyterLab from the repository root after installing the environment.
+
+```bash
+python -m jupyterlab
+```
+
+Open a notebook and choose **Run All Cells**.
+
+| Notebook | Generated files |
+| --- | --- |
+| [Main Figures 1–6](notebooks/current_manuscript.ipynb) | `outputs/main_figures/Figure1.pdf` through `Figure6.pdf` |
+| [Supplementary Figures 1–21](notebooks/supplementary_figures.ipynb) | `outputs/supplementary_figures/FigureS01.pdf` through `FigureS21.pdf` and matching SVGs |
+
+For individual panels, run [Figure 1](notebooks/figure1.ipynb), [2](notebooks/figure2.ipynb), [3](notebooks/figure3.ipynb), [4](notebooks/figure4.ipynb), [5](notebooks/figure5.ipynb) or [6](notebooks/figure6.ipynb). Panel SVGs and PDFs are written to `outputs/main_figures/panels/`.
+
+The notebooks use [bundled CSVs](figure_data) with saved predictions, expression summaries, run and fold metrics, and network tables. They work offline without training, checkpoints or manuscript artwork. Each run draws fresh plots and displays the new plots. Figure 1 uses a programmatic workflow schematic. Layout and typography can differ from the manuscript.
+
+Supplementary Figures 9 and 12 share [seed-level results](figure_data/supplementary/gene_panel_runs.csv). One scGen run for PSAPP at 10,000 genes returned non-finite metrics. The affected summaries are left missing.
+
 ## Train
 
 **Try the CPU demo.** Start [run_spike.ipynb](notebooks/run_spike.ipynb) and select **Run All Cells**. The notebook generates simulated tissue, trains both stages and compares predictions with the known response.
@@ -42,6 +63,3 @@ python -m perturb.train path/to/section_pair.zip --seed 42 --save outputs/predic
 | --- | --- |
 | CPU demo | Section 5 of the training notebook, `outputs/demo/metrics.csv` and `outputs/demo/predictions.npz` |
 | Visium | Open `outputs/predictions.npz` in section 7. Rows of `prediction` follow spot `ids` and columns follow `genes`. Use a new `--save` path for each run. |
-| Paper figures | View [6 main figures](notebooks/current_manuscript.ipynb) and [21 supplementary figures](notebooks/supplementary_figures.ipynb) directly on GitHub. Each main figure links to its plotting notebook. |
-
-The saved figures can be viewed without data or a local installation. Rebuilding the plots requires the study inputs described in each notebook. Rebuilt panels and PDFs appear in `outputs/main_figures/`.

@@ -1,0 +1,73 @@
+fold,state,animal,program,score
+F1,Control,m01,IFN_response_subset,1.1741762161254883
+F1,Control,m02,IFN_response_subset,1.2461920976638794
+F1,Control,m01,cytotoxicity_subset,0.41650518774986267
+F1,Control,m02,cytotoxicity_subset,0.40879470109939575
+F1,Control,m01,cholesterol_biosynthesis_subset,0.7411704659461975
+F1,Control,m02,cholesterol_biosynthesis_subset,0.6006953716278076
+F1,Observed treated,m09,IFN_response_subset,1.2782726287841797
+F1,Observed treated,m15,IFN_response_subset,1.28072988986969
+F1,Observed treated,m09,cytotoxicity_subset,0.3924790024757385
+F1,Observed treated,m15,cytotoxicity_subset,0.6647619605064392
+F1,Observed treated,m09,cholesterol_biosynthesis_subset,0.7783689498901367
+F1,Observed treated,m15,cholesterol_biosynthesis_subset,0.5457462668418884
+F1,Spike,m01,IFN_response_subset,1.1532185077667236
+F1,Spike,m02,IFN_response_subset,1.2376712560653687
+F1,Spike,m01,cytotoxicity_subset,0.56132972240448
+F1,Spike,m02,cytotoxicity_subset,0.5389969348907471
+F1,Spike,m01,cholesterol_biosynthesis_subset,0.6638133525848389
+F1,Spike,m02,cholesterol_biosynthesis_subset,0.5270510911941528
+F2,Control,m03,IFN_response_subset,1.174120306968689
+F2,Control,m04,IFN_response_subset,1.0898348093032837
+F2,Control,m03,cytotoxicity_subset,0.5826379656791687
+F2,Control,m04,cytotoxicity_subset,0.5170490145683289
+F2,Control,m03,cholesterol_biosynthesis_subset,0.8507494330406189
+F2,Control,m04,cholesterol_biosynthesis_subset,0.8452171087265015
+F2,Observed treated,m10,IFN_response_subset,1.1279582977294922
+F2,Observed treated,m11,IFN_response_subset,1.6571853160858154
+F2,Observed treated,m10,cytotoxicity_subset,0.5281712412834167
+F2,Observed treated,m11,cytotoxicity_subset,0.8761654496192932
+F2,Observed treated,m10,cholesterol_biosynthesis_subset,0.5807483196258545
+F2,Observed treated,m11,cholesterol_biosynthesis_subset,0.666353702545166
+F2,Spike,m03,IFN_response_subset,1.1825937032699585
+F2,Spike,m04,IFN_response_subset,1.077589988708496
+F2,Spike,m03,cytotoxicity_subset,0.6867913007736206
+F2,Spike,m04,cytotoxicity_subset,0.650048017501831
+F2,Spike,m03,cholesterol_biosynthesis_subset,0.7711257338523865
+F2,Spike,m04,cholesterol_biosynthesis_subset,0.7693942189216614
+F3,Control,m05,IFN_response_subset,1.4151419401168823
+F3,Control,m06,IFN_response_subset,1.381970763206482
+F3,Control,m05,cytotoxicity_subset,0.5528944730758667
+F3,Control,m06,cytotoxicity_subset,0.5267675518989563
+F3,Control,m05,cholesterol_biosynthesis_subset,0.8733116984367371
+F3,Control,m06,cholesterol_biosynthesis_subset,0.9187096357345581
+F3,Observed treated,m12,IFN_response_subset,1.4831733703613281
+F3,Observed treated,m16,IFN_response_subset,1.3016531467437744
+F3,Observed treated,m12,cytotoxicity_subset,0.620759129524231
+F3,Observed treated,m16,cytotoxicity_subset,0.9627169966697693
+F3,Observed treated,m12,cholesterol_biosynthesis_subset,0.9206122159957886
+F3,Observed treated,m16,cholesterol_biosynthesis_subset,0.6213600039482117
+F3,Spike,m05,IFN_response_subset,1.5917447805404663
+F3,Spike,m06,IFN_response_subset,1.5625804662704468
+F3,Spike,m05,cytotoxicity_subset,0.7082059383392334
+F3,Spike,m06,cytotoxicity_subset,0.679928719997406
+F3,Spike,m05,cholesterol_biosynthesis_subset,0.7809708118438721
+F3,Spike,m06,cholesterol_biosynthesis_subset,0.8367490768432617
+F4,Control,m07,IFN_response_subset,1.5181840658187866
+F4,Control,m08,IFN_response_subset,1.5579631328582764
+F4,Control,m07,cytotoxicity_subset,0.6862415075302124
+F4,Control,m08,cytotoxicity_subset,0.6810275316238403
+F4,Control,m07,cholesterol_biosynthesis_subset,0.8604984879493713
+F4,Control,m08,cholesterol_biosynthesis_subset,0.6741452813148499
+F4,Observed treated,m13,IFN_response_subset,1.4912053346633911
+F4,Observed treated,m14,IFN_response_subset,1.4702808856964111
+F4,Observed treated,m13,cytotoxicity_subset,0.7511765360832214
+F4,Observed treated,m14,cytotoxicity_subset,0.7523376941680908
+F4,Observed treated,m13,cholesterol_biosynthesis_subset,0.6587419509887695
+F4,Observed treated,m14,cholesterol_biosynthesis_subset,0.6345411539077759
+F4,Spike,m07,IFN_response_subset,1.6679142713546753
+F4,Spike,m08,IFN_response_subset,1.7110165357589722
+F4,Spike,m07,cytotoxicity_subset,0.9023882746696472
+F4,Spike,m08,cytotoxicity_subset,0.8976954817771912
+F4,Spike,m07,cholesterol_biosynthesis_subset,0.7364462018013
+F4,Spike,m08,cholesterol_biosynthesis_subset,0.5791865587234497
