@@ -6,11 +6,20 @@
 <p align="center">Yingying Yu, Shiying Li, Zhiwen Wang, Wan Nie and Shuaicheng Li<br>
 Department of Computer Science, City University of Hong Kong</p>
 
-## Abstract
+Spike estimates how gene expression changes across a tissue in response to a perturbation. It learns from spatial transcriptomics data collected from unpaired control and perturbed sections. For a perturbation seen during training, Spike predicts expression at the original coordinates of each control cell or spot. No one-to-one matching between sections is required.
 
-Cellular reprogramming shapes disease progression and therapeutic responses but varies across tissue microenvironments. Resolving these local differences is difficult because spatial transcriptomics rarely profiles the same cells before and after perturbation. Here we introduce Spike, a computational framework that predicts spatially heterogeneous transcriptional responses from unpaired tissue sections. Spike models population-wide and cell-specific expression shifts, refines local predictions through neighboring ligand and receptor expression, and integrates pathway knowledge to prioritize candidate regulatory cascades.
+## How Spike works
 
-Across seven Visium section pairs, Spike outperformed four learned models in predicting transcriptional responses. Relative to State, it increased mean area under the receiver operating characteristic curve from 0.756 to 0.817 and response correlation from 0.658 to 0.917. In medulloblastoma, Spike captured stronger suppression of the progenitor program at the tumor–brain interface than in the core following palbociclib treatment. In mouse colorectal tumors, Spike reproduced the decline in transcript-based support for fibronectin 1–syndecan 2 signaling following immune checkpoint blockade across all four cross-validation folds.
+1. **Model the response from baseline expression.** Spike learns a population-wide shift in gene expression and uses the baseline profile of each cell or spot to estimate how its response differs from the average.
+2. **Refine the prediction using spatial context.** With the first stage fixed, Spike adjusts each prediction using ligand expression in neighboring cells or spots and receptor expression at the receiving location.
+
+Subtracting the observed control expression from the predicted expression at the same location gives a response map for each gene.
+
+## Applications
+
+- **Compare tissue regions.** In medulloblastoma, examine how the progenitor program responds to palbociclib in the tumor core and at the tumor–brain interface ([Figure 4k](notebooks/figure4.ipynb)).
+- **Explore cell–cell communication.** Map where changes in ligand and receptor expression suggest altered signaling between neighboring cells ([Figure 5](notebooks/figure5.ipynb)).
+- **Prioritize regulatory cascades.** Combine predicted expression changes with pathway knowledge to trace candidate links from extracellular signals to transcription factors and their target genes ([Figure 6](notebooks/figure6.ipynb)).
 
 ## Environment
 
