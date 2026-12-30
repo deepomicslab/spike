@@ -42,4 +42,6 @@ python -m perturb.train path/to/section_pair.zip --seed 42 --save outputs/predic
 | --- | --- |
 | CPU demo | Section 5 of the training notebook, `outputs/demo/metrics.csv` and `outputs/demo/predictions.npz` |
 | Visium | Open `outputs/predictions.npz` in section 7. Rows of `prediction` follow spot `ids` and columns follow `genes`. Use a new `--save` path for each run. |
-| Paper figures | [Main figures](notebooks/current_manuscript.ipynb) and [supplementary figures](notebooks/supplementary_figures.ipynb) use separate study inputs. Rebuilt panels and PDFs appear in `outputs/main_figures/`. |
+| Paper figures | View [6 main figures](notebooks/current_manuscript.ipynb) and [21 supplementary figures](notebooks/supplementary_figures.ipynb) directly on GitHub. Each main figure links to its plotting notebook. |
+
+The saved figures can be viewed without data or a local installation. Rebuilding the plots requires the study inputs described in each notebook. Rebuilt panels and PDFs appear in `outputs/main_figures/`.
